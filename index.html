@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kike el Enfermero</title>
+<meta name="description" content="Educación en salud con rigor y en palabras claras: hipertensión, diabetes, cuidado en casa y recursos para personal de salud. Por Kike, enfermero en Bogotá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y clínico a la vez; un enfermero que explica en consulta, sin adornos.
+   IDEA: la página se comporta como un carné de control: tarjetas claras, registro que se llena.
+   PICTURE: un tensiómetro dibujado con línea de pulso (pacientes); una lista de chequeo clínica (salud).
+   COLOUR and TYPE: azul de uniforme quirúrgico dominante, blanco clínico, acento rojo de monitor; Atkinson Hyperlegible, hecha para baja visión.
+   LAYOUT: portada de elección a pantalla completa; luego banda grande con dibujo, índice de temas y tarjetas en columna legible. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f7,#0d181b);--ink:light-dark(#10262b,#e4eef0);--soft:light-dark(#4a6268,#a6bcc1);
+--scrub:light-dark(#0d5c6c,#58b7c8);--scrub2:light-dark(#dcecef,#16323a);--acc:light-dark(#d9482a,#ff7b57);
+--card:light-dark(#ffffff,#132327);--line:light-dark(#d3e0e3,#24393f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--scrub)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--scrub);background:var(--scrub);color:light-dark(#fff,#08262d);font-weight:700}
+.btn.ghost{background:transparent;color:var(--scrub)}
+/* portada */
+#gate{min-height:100svh;display:grid;place-items:center;background:var(--scrub);color:light-dark(#fff,#08262d);padding:32px max(5vw,16px)}
+#gate .in{max-width:880px;width:100%}
+#gate h1{color:inherit}#gate p{font-size:19px;opacity:.92}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.pick button{text-align:left;background:light-dark(#fff,#0d181b);color:var(--ink);border:0;border-radius:18px;padding:26px;min-height:190px;display:grid;gap:10px;align-content:start;box-shadow:0 10px 30px rgb(0 0 0/.18);transition:transform .2s}
+.pick button:hover{transform:translateY(-3px)}
+.pick b{font-size:24px}.pick span{color:var(--soft)}
+.pick svg{width:52px;height:52px}
+/* cabecera */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.seg{display:flex;border:2px solid var(--scrub);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;padding:8px 14px;border:0;background:transparent;color:var(--scrub);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--scrub);color:light-dark(#fff,#08262d)}
+/* portada de cada vista */
+.hero{background:var(--scrub2)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px}
+.hero svg{width:100%;height:auto;max-height:360px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}
+section.topic{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+ol.steps{padding-left:1.3em;margin:0}ol.steps li{margin-bottom:.55em}
+ul{padding-left:1.2em;margin:0 0 1em}li{margin-bottom:.35em}
+.alert{background:light-dark(#fff1ec,#2a1712);border:2px solid var(--acc);border-radius:16px;padding:22px}
+.alert h3{color:var(--acc)}
+.src{font-size:14px;color:var(--soft)}
+.myth{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.tag.m{background:var(--acc);color:#fff}.tag.r{background:var(--scrub);color:light-dark(#fff,#08262d)}
+.soon{border-style:dashed}
+/* registro */
+.reg form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-items:end;margin-bottom:16px}
+.reg label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.reg input,.reg select{min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+.x{min-height:36px;min-width:36px;border:0;background:transparent;color:var(--acc);font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#msg{font-size:15px;color:var(--scrub);min-height:1.5em}
+footer{background:light-dark(#10262b,#081114);color:#d7e4e7}
+footer a{color:#8fd3df}footer p{font-size:15px}
+.hide{display:none!important}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:240px;order:-1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pick button{transition:none}.pulse{animation:none!important}}
+.pulse{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media print{header,#gate,footer,.no-print,.hero,section.topic:not(#registro){display:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- PORTADA: elige tu perfil -->
+<section id="gate" class="hide" aria-labelledby="gt">
+ <div class="in">
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 34h12l5-14 8 26 6-16 3 4h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1 id="gt">Hola, soy Kike, enfermero.</h1>
+  <p>Aquí comparto salud explicada con calma y con fuentes. Para mostrarte lo que de verdad te sirve, cuéntame quién eres:</p>
+  <div class="pick">
+   <button data-go="pacientes">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S6 30 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z" fill="#d9482a"/><path d="M12 22h7l3-6 4 11 3-5h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Soy paciente o cuidador</b>
+    <span>Presión, azúcar, cuidados en casa, señales de alarma y cómo sacarle provecho a tu cita.</span>
+   </button>
+   <button data-go="salud">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="36" rx="4" fill="#0d5c6c"/><rect x="17" y="4" width="14" height="7" rx="2" fill="#58b7c8"/><path d="M15 21l3 3 5-6M15 32l3 3 5-6M27 21h7M27 32h7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Soy personal de salud</b>
+    <span>Técnica estandarizada, educación al paciente, seguridad del paciente y recursos para colegas.</span>
+   </button>
+  </div>
+  <p style="margin-top:22px;font-size:15px">Puedes cambiar de sección cuando quieras desde el menú de arriba.</p>
+ </div>
+</section>
+
+<div id="site" class="hide">
+<header>
+ <div class="wrap">
+  <a class="logo" href="#" id="home">
+   <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--scrub)"/><path d="M10 34h12l5-14 8 26 6-16 3 4h10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   Kike el Enfermero
+  </a>
+  <nav class="seg" aria-label="Elegir sección">
+   <button data-go="pacientes" aria-pressed="false">Pacientes y cuidadores</button>
+   <button data-go="salud" aria-pressed="false">Personal de salud</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= PACIENTES ================= -->
+<div id="v-pacientes" class="hide">
+ <div class="band hero">
+  <div class="wrap">
+   <div>
+    <h1>Tu presión y tu azúcar, explicadas claro</h1>
+    <p>Lo que le explico a mis pacientes en consulta, escrito para que lo leas con calma en casa y lo compartas con tu familia. Nada de esto reemplaza a tu médico ni a tu enfermera: te ayuda a llegar mejor preparado.</p>
+    <div class="toc">
+     <a href="#alarma">Señales de alarma</a><a href="#presion">Tomarte la presión</a><a href="#registro">Mi registro</a><a href="#pie">Pie diabético</a><a href="#cita">Prepara tu cita</a><a href="#mitos">Mitos</a>
+    </div>
+   </div>
+   <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de un tensiómetro digital con la línea del pulso">
+    <ellipse cx="200" cy="272" rx="150" ry="14" fill="var(--line)"/>
+    <rect x="60" y="40" width="200" height="220" rx="28" fill="var(--card)" stroke="var(--scrub)" stroke-width="5"/>
+    <rect x="84" y="66" width="152" height="96" rx="12" fill="var(--scrub)"/>
+    <path class="pulse" d="M92 118h28l10-26 16 52 12-34 8 8h50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="160" cy="210" r="26" fill="var(--acc)"/><circle cx="160" cy="210" r="26" fill="none" stroke="var(--card)" stroke-width="3" opacity=".5"/>
+    <rect x="100" y="200" width="24" height="20" rx="5" fill="var(--scrub2)"/><rect x="196" y="200" width="24" height="20" rx="5" fill="var(--scrub2)"/>
+    <path d="M260 150c40 0 60 10 66 34" fill="none" stroke="var(--soft)" stroke-width="6" stroke-linecap="round"/>
+    <rect x="300" y="170" width="70" height="90" rx="16" fill="var(--scrub2)" stroke="var(--scrub)" stroke-width="5"/>
+    <path d="M312 196h46M312 214h46M312 232h46" stroke="var(--scrub)" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+   </svg>
+  </div>
+ </div>
+
+ <section class="band topic" id="alarma"><div class="wrap">
+  <div class="alert">
+   <h3>Ve a urgencias o llama a la Línea 123 si aparece alguna de estas señales</h3>
+   <ul>
+    <li>Dolor o presión en el pecho, sobre todo si se va al brazo, la mandíbula o la espalda.</li>
+    <li>Falta de aire que no mejora en reposo.</li>
+    <li>Cara torcida, un brazo o una pierna sin fuerza, o habla enredada de un momento a otro. Eso puede ser un ataque cerebral: cada minuto cuenta.</li>
+    <li>Dolor de cabeza repentino y muy fuerte, el peor de tu vida, o visión borrosa de golpe.</li>
+    <li>Confusión, mucha somnolencia o desmayo.</li>
+    <li>En personas con diabetes: sudor frío, temblor, palpitaciones o confusión. Si te enseñaron qué hacer en ese caso, hazlo; si no mejora rápido, busca ayuda.</li>
+   </ul>
+   <p class="src" style="margin:0">Fuentes: OMS, hojas informativas sobre hipertensión y diabetes; American Heart Association.</p>
+  </div>
+ </div></section>
+
+ <section class="band topic" id="presion"><div class="wrap">
+  <h2>Cómo tomarte bien la presión en casa</h2>
+  <p>Una toma mal hecha puede dar un número muy distinto al real. Estos pasos son los que recomiendan la OPS (iniciativa HEARTS) y la American Heart Association.</p>
+  <div class="grid">
+   <div class="card"><h3>Antes</h3><ol class="steps">
+    <li>Nada de café, cigarrillo ni ejercicio en los 30 minutos previos.</li>
+    <li>Ve al baño: la vejiga llena sube la presión.</li>
+    <li>Siéntate y descansa 5 minutos en silencio.</li>
+   </ol></div>
+   <div class="card"><h3>Durante</h3><ol class="steps" start="4">
+    <li>Espalda apoyada y pies planos en el piso, sin cruzar las piernas.</li>
+    <li>Brazo apoyado en una mesa, a la altura del corazón.</li>
+    <li>Brazalete sobre la piel, no encima de la ropa, y del tamaño de tu brazo.</li>
+    <li>No hables ni mires el celular mientras mide.</li>
+   </ol></div>
+   <div class="card"><h3>Después</h3><ol class="steps" start="8">
+    <li>Espera un minuto y repite la toma.</li>
+    <li>Anota las dos, con fecha y hora. Abajo tienes un registro para eso.</li>
+    <li>Lleva tus registros a la cita. Un número suelto dice poco; varios días dicen mucho.</li>
+   </ol></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuentes: OPS, HEARTS en las Américas; American Heart Association, monitoreo de presión en casa.</p>
+ </div></section>
+
+ <section class="band topic reg" id="registro"><div class="wrap">
+  <h2>Mi registro de presión</h2>
+  <p>Anota tus tomas aquí. Se guardan solo en este teléfono o computador, nadie más las ve. Cuando vayas a la cita, cópialas y mándalas por WhatsApp o imprímelas.</p>
+  <form id="f" class="no-print">
+   <label>Fecha<input type="date" id="fd" required></label>
+   <label>Momento<select id="fm"><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label>
+   <label>Alta (sistólica)<input type="number" id="fs" inputmode="numeric" min="50" max="260" required></label>
+   <label>Baja (diastólica)<input type="number" id="fdi" inputmode="numeric" min="30" max="160" required></label>
+   <label>Pulso<input type="number" id="fp" inputmode="numeric" min="30" max="200"></label>
+   <button class="btn" type="submit">Agregar</button>
+  </form>
+  <div class="card" style="padding:12px">
+   <table class="stack"><thead><tr><th>Fecha</th><th>Momento</th><th class="n">Presión</th><th class="n">Pulso</th><th class="no-print"></th></tr></thead><tbody id="tb"></tbody></table>
+   <p id="empty" style="margin:12px">Todavía no hay tomas anotadas.</p>
+  </div>
+  <div class="row no-print"><button class="btn ghost" id="cp" type="button">Copiar para enviar</button><button class="btn ghost" id="pr" type="button">Imprimir</button></div>
+  <p id="msg" role="status"></p>
+ </div></section>
+
+ <section class="band topic" id="pie"><div class="wrap">
+  <h2>Pie diabético: cinco minutos al día</h2>
+  <p>La diabetes puede quitarle sensibilidad a los pies, y una herida pequeña puede pasar desapercibida. Revisarlos todos los días es de lo más sencillo y efectivo que existe.</p>
+  <div class="grid">
+   <div class="card"><h3>Cada día</h3><ul>
+    <li>Mira la planta y entre los dedos. Si no alcanzas, usa un espejo o pide ayuda.</li>
+    <li>Lávalos con agua tibia, nunca caliente, y sécalos bien entre los dedos.</li>
+    <li>Revisa por dentro el zapato antes de ponértelo.</li>
+   </ul></div>
+   <div class="card"><h3>Nunca</h3><ul>
+    <li>Caminar descalzo, ni siquiera en la casa.</li>
+    <li>Cortarte callos o usar callicidas por tu cuenta.</li>
+    <li>Cortar las uñas en curva: córtalas rectas.</li>
+   </ul></div>
+   <div class="card"><h3>Consulta pronto si ves</h3><ul>
+    <li>Una herida, ampolla o grieta que no sana.</li>
+    <li>Cambio de color, calor o hinchazón.</li>
+    <li>Hormigueo nuevo o que ya no sientes partes del pie.</li>
+   </ul></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuente: IWGDF, guías internacionales de prevención del pie diabético.</p>
+ </div></section>
+
+ <section class="band topic" id="cita"><div class="wrap">
+  <h2>Prepara tu cita de control</h2>
+  <p>La consulta es corta. Llegar preparado hace que te rinda el doble.</p>
+  <div class="card"><ul>
+   <li>Lleva una lista de todo lo que tomas: pastillas, inyecciones, vitaminas y remedios naturales.</li>
+   <li>Lleva tus registros de presión o de azúcar y tus últimos exámenes.</li>
+   <li>Escribe tus preguntas antes. Empieza por la que más te preocupa.</li>
+   <li>Si dejaste de tomar algún medicamento, dilo y cuenta por qué. No te van a regañar: es información que el equipo necesita.</li>
+   <li>Al final, repite con tus palabras lo que te explicaron. Si algo no quedó claro, pregunta otra vez.</li>
+   <li>Si puedes, ve con un familiar o cuidador.</li>
+  </ul></div>
+ </div></section>
+
+ <section class="band topic" id="mitos"><div class="wrap">
+  <h2>Mitos que escucho en consulta</h2>
+  <div class="grid">
+   <div class="card myth"><span class="tag m">Mito</span><b>"Si me siento bien, puedo dejar la pastilla de la presión."</b><span class="tag r">Realidad</span><span>La hipertensión casi nunca da síntomas; por algo la llaman asesina silenciosa. Cualquier cambio en tu tratamiento se habla con tu médico.</span></div>
+   <div class="card myth"><span class="tag m">Mito</span><b>"La diabetes da solo por comer mucho dulce."</b><span class="tag r">Realidad</span><span>Influyen la herencia, el peso, la actividad física, la edad y la alimentación en general, no solo el azúcar.</span></div>
+   <div class="card myth"><span class="tag m">Mito</span><b>"Lo natural no hace daño."</b><span class="tag r">Realidad</span><span>Algunas plantas y suplementos interactúan con tus medicamentos. Cuéntale siempre a tu equipo de salud qué tomas.</span></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuente: OMS, hojas informativas sobre hipertensión y diabetes.</p>
+ </div></section>
+</div>
+
+<!-- ================= PERSONAL DE SALUD ================= -->
+<div id="v-salud" class="hide">
+ <div class="band hero">
+  <div class="wrap">
+   <div>
+    <h1>Práctica clínica con fundamento, para el día a día</h1>
+    <p>Herramientas que uso con pacientes crónicos en consulta ambulatoria, resumidas y con su fuente para que vayas al original. Pensado para enfermería, auxiliares y el resto del equipo.</p>
+    <div class="toc">
+     <a href="#tecnica">Toma estandarizada de PA</a><a href="#teach">Teach-back</a><a href="#seguridad">Seguridad del paciente</a><a href="#homologacion">Enfermeros extranjeros</a><a href="#fuentes">Fuentes</a>
+    </div>
+   </div>
+   <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de una lista de chequeo clínica con línea de pulso">
+    <ellipse cx="200" cy="276" rx="140" ry="13" fill="var(--line)"/>
+    <rect x="100" y="34" width="200" height="236" rx="20" fill="var(--card)" stroke="var(--scrub)" stroke-width="5"/>
+    <rect x="158" y="20" width="84" height="32" rx="10" fill="var(--scrub)"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+     <path d="M128 92l10 10 18-22" stroke="var(--scrub)" stroke-width="6"/><path d="M174 92h96" stroke="var(--line)" stroke-width="8"/>
+     <path d="M128 142l10 10 18-22" stroke="var(--scrub)" stroke-width="6"/><path d="M174 142h80" stroke="var(--line)" stroke-width="8"/>
+     <path d="M128 192l10 10 18-22" stroke="var(--scrub)" stroke-width="6"/><path d="M174 192h90" stroke="var(--line)" stroke-width="8"/>
+     <path class="pulse" d="M120 240h40l10-20 14 34 10-24 6 10h80" stroke="var(--acc)" stroke-width="5"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+
+ <section class="band topic" id="tecnica"><div class="wrap">
+  <h2>Toma estandarizada de la presión arterial</h2>
+  <p>El error de medición es una de las causas más frecuentes de diagnósticos y ajustes equivocados. HEARTS, de la OPS, propone un protocolo sencillo que vale la pena repasar con todo el equipo.</p>
+  <div class="grid">
+   <div class="card"><h3>Lo que más se pasa por alto</h3><ul>
+    <li>Los 5 minutos de reposo previo, sentado y en silencio.</li>
+    <li>El tamaño del brazalete: uno pequeño para el brazo sobreestima la presión.</li>
+    <li>El brazo sin apoyo o por debajo del corazón.</li>
+    <li>Conversar con el paciente durante la toma.</li>
+    <li>Tomar una sola lectura y registrarla como definitiva.</li>
+   </ul></div>
+   <div class="card"><h3>Recomendaciones del protocolo</h3><ul>
+    <li>Preferir tensiómetros automáticos validados clínicamente.</li>
+    <li>Hacer varias lecturas y registrar según el protocolo de la institución.</li>
+    <li>Enseñar al paciente la técnica para el automonitoreo en casa.</li>
+    <li>Revisar y calibrar los equipos de forma periódica.</li>
+   </ul></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuente: OPS, HEARTS en las Américas, paquete técnico de medición de la presión arterial.</p>
+ </div></section>
+
+ <section class="band topic" id="teach"><div class="wrap">
+  <h2>Teach-back: confirmar que el paciente entendió</h2>
+  <p>Preguntar "¿entendió?" casi siempre recibe un sí. El teach-back consiste en pedirle al paciente que explique con sus palabras lo que acabamos de enseñarle. Si algo falla, el problema fue de la explicación, no del paciente: se explica de otra forma y se vuelve a confirmar.</p>
+  <div class="grid">
+   <div class="card"><h3>Frases que funcionan</h3><ul>
+    <li>"Quiero estar seguro de que me expliqué bien. ¿Me cuenta cómo se va a tomar la presión en casa?"</li>
+    <li>"Cuando llegue a su casa, ¿qué le va a decir a su hija sobre la revisión de los pies?"</li>
+    <li>"¿Cuáles son las señales por las que tendría que ir a urgencias?"</li>
+   </ul></div>
+   <div class="card"><h3>Claves</h3><ul>
+    <li>Una o dos ideas por vez, no toda la consulta de golpe.</li>
+    <li>Lenguaje sin tecnicismos.</li>
+    <li>Asumir que cualquier persona puede tener dificultad para entender, no solo los adultos mayores.</li>
+   </ul></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuente: AHRQ, Health Literacy Universal Precautions Toolkit.</p>
+ </div></section>
+
+ <section class="band topic" id="seguridad"><div class="wrap">
+  <h2>Seguridad del paciente en la consulta ambulatoria</h2>
+  <p>En Colombia la Política de Seguridad del Paciente del Ministerio de Salud orienta a todas las IPS. En consulta externa estas prácticas tienen mucho impacto y poco costo.</p>
+  <div class="grid">
+   <div class="card"><h3>Identificación correcta</h3><p>Usa al menos dos identificadores, como nombre completo y documento, antes de cualquier procedimiento, toma de muestra o entrega de fórmulas.</p></div>
+   <div class="card"><h3>Conciliación de medicamentos</h3><p>En cada control, revisa con el paciente lo que realmente toma, incluidos remedios naturales y lo formulado por otros especialistas.</p></div>
+   <div class="card"><h3>Higiene de manos</h3><p>Los cinco momentos de la OMS también aplican en consultorio: antes y después del contacto con el paciente y de cualquier procedimiento.</p></div>
+   <div class="card"><h3>Reporte sin culpa</h3><p>Reportar incidentes y eventos adversos sirve para aprender y mejorar los procesos, no para buscar culpables.</p></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuentes: Ministerio de Salud y Protección Social de Colombia, Política de Seguridad del Paciente; OMS, higiene de manos.</p>
+ </div></section>
+
+ <section class="band topic" id="homologacion"><div class="wrap">
+  <div class="card soon">
+   <h2>Para enfermeros extranjeros en Colombia</h2>
+   <p>Estoy preparando una guía práctica de la convalidación del título de enfermería y lo que viene después, basada en mi propia experiencia como enfermero venezolano y en la normativa vigente. Pronto la publico aquí.</p>
+  </div>
+ </div></section>
+</div>
+</main>
+
+<footer class="band" id="fuentes">
+ <div class="wrap">
+  <h2 style="color:#fff">Fuentes que uso</h2>
+  <p>Todo lo que publico se basa en fuentes oficiales y guías de práctica clínica: <a href="https://www.minsalud.gov.co">Ministerio de Salud de Colombia</a>, <a href="https://www.ins.gov.co">Instituto Nacional de Salud</a>, <a href="https://www.paho.org/es/hearts-americas">OPS, HEARTS en las Américas</a>, <a href="https://www.who.int/es">Organización Mundial de la Salud</a>, <a href="https://www.heart.org">American Heart Association</a>, <a href="https://iwgdfguidelines.org">IWGDF</a> y <a href="https://www.ahrq.gov/health-literacy">AHRQ</a>.</p>
+  <p><b>Sobre mí.</b> Soy Enrique Perera, Kike. Enfermero venezolano con título convalidado en Colombia, vivo en Bogotá y trabajo con pacientes crónicos, coordinación de servicios, calidad y seguridad del paciente.</p>
+  <p><b>Aviso importante.</b> Este contenido es educativo. No da diagnósticos ni dosis de medicamentos y no reemplaza la consulta con tu equipo de salud. En una emergencia llama a la Línea 123.</p>
+  <p style="opacity:.7">© <span id="yr"></span> Kike el Enfermero</p>
+ </div>
+</footer>
+</div>
+
+<script>
+{
+const KEY='kike-perfil', RKEY='kike-registro';
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const views={pacientes:$('#v-pacientes'),salud:$('#v-salud')};
+const anchors={pacientes:['alarma','presion','registro','pie','cita','mitos'],salud:['tecnica','teach','seguridad','homologacion']};
+
+function show(p,scroll){
+ if(!views[p]){$('#gate').classList.remove('hide');$('#site').classList.add('hide');return}
+ $('#gate').classList.add('hide');$('#site').classList.remove('hide');
+ for(const k in views)views[k].classList.toggle('hide',k!==p);
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===p));
+ store.set(KEY,p);
+ if(scroll)window.scrollTo(0,0);
+}
+function route(){
+ const h=location.hash.slice(1);
+ if(views[h]){show(h,true);return}
+ for(const k in anchors)if(anchors[k].includes(h)){show(k,false);document.getElementById(h)?.scrollIntoView();return}
+ show(store.get(KEY),false);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+ if(location.hash==='#'+b.dataset.go)show(b.dataset.go,true);else location.hash=b.dataset.go;
+}));
+$('#home').addEventListener('click',e=>{e.preventDefault();const p=store.get(KEY)||'pacientes';show(p,true)});
+window.addEventListener('hashchange',route);
+
+/* registro de presión */
+let rows=[];try{rows=JSON.parse(store.get(RKEY)||'[]')}catch(e){rows=[]}
+const fmt=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y};
+function render(){
+ rows.sort((a,b)=>(a.d+a.o).localeCompare(b.d+b.o));
+ $('#tb').innerHTML=rows.map((r,i)=>`<tr><td>${esc(fmt(r.d))}</td><td>${esc(r.m)}</td><td class="n">${esc(r.s)}/${esc(r.di)}</td><td class="n">${r.p?esc(r.p):''}</td><td class="no-print"><button class="x" data-i="${i}" aria-label="Borrar toma">×</button></td></tr>`).join('');
+ $('#empty').classList.toggle('hide',rows.length>0);
+ store.set(RKEY,JSON.stringify(rows));
+}
+const order={'Mañana':1,'Tarde':2,'Noche':3};
+$('#fd').value=new Date().toLocaleDateString('en-CA');
+$('#f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const m=$('#fm').value;
+ rows.push({d:$('#fd').value,m,o:order[m],s:+$('#fs').value,di:+$('#fdi').value,p:$('#fp').value?+$('#fp').value:''});
+ $('#fs').value='';$('#fdi').value='';$('#fp').value='';
+ render();$('#msg').textContent='Toma agregada.';$('#fs').focus();
+});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;rows.splice(+b.dataset.i,1);render();$('#msg').textContent='Toma borrada.'});
+$('#cp').addEventListener('click',async()=>{
+ if(!rows.length){$('#msg').textContent='No hay tomas para copiar.';return}
+ const t='Mi registro de presión arterial\n'+rows.map(r=>`${fmt(r.d)} ${r.m}: ${r.s}/${r.di}${r.p?' pulso '+r.p:''}`).join('\n');
+ try{await navigator.clipboard.writeText(t);$('#msg').textContent='Copiado. Pégalo en WhatsApp o en un correo.'}catch(e){$('#msg').textContent='Tu navegador no dejó copiar. Toma una captura de pantalla de la tabla.'}
+});
+$('#pr').addEventListener('click',()=>{try{window.print()}catch(e){$('#msg').textContent='Aquí no se puede imprimir. Usa la opción de imprimir de tu navegador.'}});
+$('#yr').textContent=new Date().getFullYear();
+render();route();
+}
+</script>
+</body>
+</html>
