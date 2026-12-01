@@ -85,6 +85,20 @@ footer a{color:#8fd3df}footer p{font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pick button{transition:none}.pulse{animation:none!important}}
 .pulse{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.6s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+/* contacto fijo */
+.dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:grid;justify-items:end;gap:10px}
+.dock .wa{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.dock .wa svg{width:30px;height:30px;flex:none}
+.dock .more{width:48px;height:48px;border-radius:50%;border:2px solid var(--scrub);background:var(--card);color:var(--scrub);font-size:24px;font-weight:700;box-shadow:0 6px 18px rgb(0 0 0/.18);display:grid;place-items:center;transition:transform .2s}
+.dock .more[aria-expanded=true]{transform:rotate(45deg)}
+.dock .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 10px 30px rgb(0 0 0/.22);display:grid;min-width:230px}
+.dock .panel a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.dock .panel a:hover{background:var(--scrub2)}
+.dock .panel svg{width:24px;height:24px;flex:none;color:var(--scrub)}
+.dock .panel small{display:block;color:var(--soft);font-size:13px}
+#site{padding-bottom:90px}
+@media(max-width:480px){.dock .wa span{display:none}.dock .wa{padding:0 13px}}
+@media print{.dock{display:none!important}}
 @media print{header,#gate,footer,.no-print,.hero,section.topic:not(#registro){display:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -349,9 +363,33 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   <p>Todo lo que publico se basa en fuentes oficiales y guías de práctica clínica: <a href="https://www.minsalud.gov.co">Ministerio de Salud de Colombia</a>, <a href="https://www.ins.gov.co">Instituto Nacional de Salud</a>, <a href="https://www.paho.org/es/hearts-americas">OPS, HEARTS en las Américas</a>, <a href="https://www.who.int/es">Organización Mundial de la Salud</a>, <a href="https://www.heart.org">American Heart Association</a>, <a href="https://iwgdfguidelines.org">IWGDF</a> y <a href="https://www.ahrq.gov/health-literacy">AHRQ</a>.</p>
   <p><b>Sobre mí.</b> Soy Enrique Perera, Kike. Enfermero venezolano con título convalidado en Colombia, vivo en Bogotá y trabajo con pacientes crónicos, coordinación de servicios, calidad y seguridad del paciente.</p>
   <p><b>Aviso importante.</b> Este contenido es educativo. No da diagnósticos ni dosis de medicamentos y no reemplaza la consulta con tu equipo de salud. En una emergencia llama a la Línea 123.</p>
+  <p><b>Contacto.</b> WhatsApp: <a href="https://wa.me/message/YL7SBQMBXCRLA1" target="_blank" rel="noopener">escríbeme aquí</a>. Correo: <a href="mailto:enriqueapv29@gmail.com">enriqueapv29@gmail.com</a>. Sígueme en <a href="https://www.instagram.com/kike_el_enfermero" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.threads.com/@kike_el_enfermero" target="_blank" rel="noopener">Threads</a>: @kike_el_enfermero.</p>
   <p style="opacity:.7">© <span id="yr"></span> Kike el Enfermero</p>
  </div>
 </footer>
+</div>
+
+<!-- CONTACTO FIJO: siempre visible al bajar o subir -->
+<div class="dock" aria-label="Contacto">
+ <div class="panel hide" id="dockPanel">
+  <a href="mailto:enriqueapv29@gmail.com">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+   <span>Correo<small>enriqueapv29@gmail.com</small></span>
+  </a>
+  <a href="https://www.instagram.com/kike_el_enfermero" target="_blank" rel="noopener">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+   <span>Instagram<small>@kike_el_enfermero</small></span>
+  </a>
+  <a href="https://www.threads.com/@kike_el_enfermero" target="_blank" rel="noopener">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+   <span>Threads<small>@kike_el_enfermero</small></span>
+  </a>
+ </div>
+ <button class="more" id="dockMore" type="button" aria-expanded="false" aria-controls="dockPanel" aria-label="Más formas de contacto">+</button>
+ <a class="wa" href="https://wa.me/message/YL7SBQMBXCRLA1" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#fff"/><path d="M16 5.4a10.6 10.6 0 0 0-9 16.2l.3.4-1.1 3.9 4-1 .4.2A10.6 10.6 0 1 0 16 5.4z" fill="#1f9d55"/><path d="M12.2 10.2c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.7-.4-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.3.1-.5 0-.7l-1.8-3.6z" fill="#fff"/></svg>
+  <span>Escríbeme</span>
+ </a>
 </div>
 
 <script>
@@ -408,6 +446,11 @@ $('#cp').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(t);$('#msg').textContent='Copiado. Pégalo en WhatsApp o en un correo.'}catch(e){$('#msg').textContent='Tu navegador no dejó copiar. Toma una captura de pantalla de la tabla.'}
 });
 $('#pr').addEventListener('click',()=>{try{window.print()}catch(e){$('#msg').textContent='Aquí no se puede imprimir. Usa la opción de imprimir de tu navegador.'}});
+/* botón de contacto */
+const dm=$('#dockMore'),dp=$('#dockPanel');
+dm.addEventListener('click',()=>{const o=dm.getAttribute('aria-expanded')!=='true';dm.setAttribute('aria-expanded',o);dp.classList.toggle('hide',!o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dp.classList.contains('hide')){dp.classList.add('hide');dm.setAttribute('aria-expanded','false');dm.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.dock')&&!dp.classList.contains('hide')){dp.classList.add('hide');dm.setAttribute('aria-expanded','false')}});
 $('#yr').textContent=new Date().getFullYear();
 render();route();
 }
