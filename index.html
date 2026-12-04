@@ -82,9 +82,23 @@ button{cursor:pointer}
 .pick svg{width:52px;height:52px}
 /* cabecera */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo seg aa";gap:8px 16px;align-items:center;padding:10px max(5vw,16px)}
+header .wrap{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo seg me aa";gap:8px 12px;align-items:center;padding:10px max(5vw,16px)}
 header .logo{grid-area:logo}header .seg{grid-area:seg;justify-self:end}header .aa{grid-area:aa}
-@media(max-width:700px){header .wrap{grid-template-columns:1fr auto;grid-template-areas:"logo aa" "seg seg"}header .seg{justify-self:stretch}header .seg button{flex:1}.lg{display:none}html{scroll-padding-top:130px}}
+.me{grid-area:me;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.me[aria-current=page]{border-color:var(--scrub);color:var(--scrub)}
+.me svg{width:20px;height:20px;flex:none}
+/* sobre mí */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.who .mono{width:min(100%,280px);justify-self:center}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.tl li{position:relative;padding:0 0 18px 26px;border-left:3px solid var(--scrub2);margin-left:8px}
+.tl li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--scrub);border:3px solid var(--card)}
+.tl li:last-child{padding-bottom:0}
+.tl b{display:block}
+.tl span{color:var(--soft)}
+.note{border-left:4px solid var(--scrub);padding:4px 0 4px 16px;color:var(--soft)}
+@media(max-width:760px){.who{grid-template-columns:1fr}.who .mono{width:160px;justify-self:start}}
+@media(max-width:700px){header .wrap{grid-template-columns:1fr auto auto;grid-template-areas:"logo me aa" "seg seg seg"}header .me{padding:6px 10px;gap:6px}header .seg{justify-self:stretch}header .seg button{flex:1}.lg{display:none}html{scroll-padding-top:130px}}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
 .seg{display:flex;border:2px solid var(--scrub);border-radius:12px;overflow:hidden}
 .seg button{min-height:44px;padding:8px 14px;border:0;background:transparent;color:var(--scrub);font-weight:700}
@@ -164,7 +178,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
     <span>Técnica estandarizada, educación al paciente, seguridad del paciente y recursos para colegas.</span>
    </button>
   </div>
-  <p style="margin-top:22px;font-size:15px">Puedes cambiar de sección cuando quieras desde el menú de arriba.</p>
+  <p style="margin-top:22px;font-size:15px">Puedes cambiar de sección cuando quieras desde el menú de arriba. ¿Quieres saber quién soy? <a href="#sobre-mi" style="color:inherit;font-weight:700">Conóceme aquí</a>.</p>
  </div>
 </section>
 
@@ -179,6 +193,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    <button data-go="pacientes" aria-pressed="false">Pacientes<span class="lg"> y cuidadores</span></button>
    <button data-go="salud" aria-pressed="false">Personal de salud</button>
   </nav>
+  <a class="me" href="#sobre-mi" id="meLink" aria-label="Sobre mí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sobre mí</span></a>
   <button class="aa" id="aa" type="button" aria-label="Cambiar tamaño de la letra">A+</button>
  </div>
 </header>
@@ -469,13 +484,63 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   </div>
  </div></section>
 </div>
+<!-- ================= SOBRE MÍ ================= -->
+<div id="v-sobre-mi" class="hide">
+ <div class="band hero">
+  <div class="wrap who">
+   <svg class="mono" viewBox="0 0 200 200" role="img" aria-label="Logo de Kike el Enfermero">
+    <rect x="10" y="10" width="180" height="180" rx="48" fill="var(--scrub)"/>
+    <path class="pulse" d="M32 108h38l15-44 25 80 19-50 9 13h30" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <div>
+    <h1>Soy Enrique Perera, Kike</h1>
+    <p>Enfermero venezolano con título convalidado en Colombia. He cuidado pacientes en urgencias, hospitalización, salas de cirugía, psiquiatría y en sus propias casas, y también he estado del otro lado: coordinando servicios y formando a nuevos enfermeros.</p>
+    <p>Este espacio nace de algo que veo todos los días: la gente sale de consulta con dudas que nadie alcanzó a resolver. Aquí explico la salud con calma, en palabras claras y siempre con fuentes.</p>
+   </div>
+  </div>
+ </div>
+
+ <section class="band"><div class="wrap grid">
+  <div class="card"><h2>Experiencia</h2>
+   <ul class="tl">
+    <li><b>Cuidado domiciliario</b><span>Pacientes agudos, crónicos y en cuidados paliativos.</span></li>
+    <li><b>Urgencias de adultos</b><span>Venezuela.</span></li>
+    <li><b>Hospitalización</b><span>Adultos y pediatría.</span></li>
+    <li><b>Salud mental</b><span>Servicio psiquiátrico en Venezuela.</span></li>
+    <li><b>Cirugía</b><span>Coordinación de salas de cirugía plástica y conocimientos en instrumentación quirúrgica.</span></li>
+    <li><b>Docencia</b><span>Clases en la sección de enfermería del Jean Piaget, en el Centro Médico Docente La Trinidad.</span></li>
+    <li><b>Hoy</b><span>Coordinación de servicios de consulta externa para pacientes crónicos en Bogotá, con énfasis en calidad y seguridad del paciente.</span></li>
+   </ul>
+  </div>
+  <div class="card"><h2>Formación</h2>
+   <ul class="tl">
+    <li><b>Licenciado en Enfermería</b><span>Universidad Nacional Experimental Rómulo Gallegos (UNERG), Venezuela.</span></li>
+    <li><b>Técnico Superior Universitario en Enfermería</b><span>Cruz Roja Venezolana.</span></li>
+    <li><b>Título convalidado en Colombia</b><span>Ejerzo la enfermería en Bogotá.</span></li>
+    <li><b>Diplomado en Investigación y Liderazgo Comunitario en Atención Primaria en Salud</b><span>Universidad Distrital Francisco José de Caldas, Bogotá.</span></li>
+   </ul>
+  </div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+   <h2>Lo que vas a encontrar aquí</h2>
+   <p>Contenido educativo con fundamento científico, basado en guías y fuentes oficiales, para pacientes, cuidadores y colegas. No doy diagnósticos individuales ni dosis de medicamentos: para eso está tu equipo de salud.</p>
+   <p class="note">Este es un espacio personal. Lo que publico aquí es mío y no representa a ninguna institución en la que haya trabajado o trabaje.</p>
+   <div class="row">
+    <a class="btn" href="#pacientes" style="text-decoration:none;display:inline-flex;align-items:center">Ver contenido para pacientes</a>
+    <a class="btn ghost" href="#salud" style="text-decoration:none;display:inline-flex;align-items:center">Ver contenido para colegas</a>
+   </div>
+  </div>
+ </div></section>
+</div>
 </main>
 
 <footer class="band" id="fuentes">
  <div class="wrap">
   <h2 style="color:#fff">Fuentes que uso</h2>
   <p>Todo lo que publico se basa en fuentes oficiales y guías de práctica clínica: <a href="https://www.minsalud.gov.co">Ministerio de Salud de Colombia</a>, <a href="https://www.ins.gov.co">Instituto Nacional de Salud</a>, <a href="https://www.paho.org/es/hearts-americas">OPS, HEARTS en las Américas</a>, <a href="https://www.who.int/es">Organización Mundial de la Salud</a>, <a href="https://www.heart.org">American Heart Association</a>, <a href="https://iwgdfguidelines.org">IWGDF</a> y <a href="https://www.ahrq.gov/health-literacy">AHRQ</a>.</p>
-  <p><b>Sobre mí.</b> Soy Enrique Perera, Kike. Enfermero venezolano con título convalidado en Colombia, vivo en Bogotá y trabajo con pacientes crónicos, coordinación de servicios, calidad y seguridad del paciente.</p>
+  <p><b>Quién está detrás.</b> Enrique Perera, Kike, enfermero venezolano con título convalidado en Colombia. <a href="#sobre-mi">Conoce mi trayectoria</a>.</p>
   <p><b>Aviso importante.</b> Este contenido es educativo. No da diagnósticos ni dosis de medicamentos y no reemplaza la consulta con tu equipo de salud. En una emergencia llama a la Línea 123.</p>
   <p><b>Contacto.</b> WhatsApp: <a href="https://wa.me/message/YL7SBQMBXCRLA1" target="_blank" rel="noopener">escríbeme aquí</a>. Correo: <a href="mailto:enriqueapv29@gmail.com">enriqueapv29@gmail.com</a>. Sígueme en <a href="https://www.instagram.com/kike_el_enfermero" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.threads.com/@kike_el_enfermero" target="_blank" rel="noopener">Threads</a>: @kike_el_enfermero.</p>
   <p><b>Privacidad.</b> Esta página cuenta las visitas de forma anónima con GoatCounter, sin cookies y sin guardar datos personales. Lo que anotes en el registro de presión o en la lista de caídas se queda solo en tu teléfono o computador.</p>
@@ -513,7 +578,7 @@ const KEY='kike-perfil', RKEY='kike-registro';
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const views={pacientes:$('#v-pacientes'),salud:$('#v-salud')};
+const views={pacientes:$('#v-pacientes'),salud:$('#v-salud'),'sobre-mi':$('#v-sobre-mi')};
 const anchors={pacientes:['alarma','presion','registro','pie','sellos','vacunas','caidas','cita','cuidador','mitos'],salud:['calendario','tecnica','explica','seguridad','homologacion']};
 const SITE='https://kikeelenfermero.github.io/';
 const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title})}catch(e){}};
@@ -523,9 +588,11 @@ function show(p,scroll){
  $('#gate').classList.add('hide');$('#site').classList.remove('hide');
  for(const k in views)views[k].classList.toggle('hide',k!==p);
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===p));
- if(store.get(KEY)!==p||!show.done)gc('/'+p,p==='salud'?'Personal de salud':'Pacientes y cuidadores');
+ $('#meLink').toggleAttribute('aria-current',p==='sobre-mi');if(p==='sobre-mi')$('#meLink').setAttribute('aria-current','page');
+ const isMe=p==='sobre-mi';
+ if(isMe||store.get(KEY)!==p||!show.done)gc('/'+p,isMe?'Sobre mí':p==='salud'?'Personal de salud':'Pacientes y cuidadores');
  show.done=true;
- store.set(KEY,p);
+ if(!isMe)store.set(KEY,p);
  if(scroll)window.scrollTo(0,0);
 }
 function route(){
