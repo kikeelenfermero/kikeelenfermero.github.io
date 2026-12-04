@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kike el Enfermero</title>
 <meta name="description" content="Educación en salud con rigor y en palabras claras: hipertensión, diabetes, cuidado en casa y recursos para personal de salud. Por Kike, enfermero en Bogotá.">
+<meta name="theme-color" content="#0d5c6c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kike el Enfermero">
+<meta property="og:title" content="Kike el Enfermero: salud explicada claro y con fuentes">
+<meta property="og:description" content="Presión, azúcar, cuidados en casa y recursos para personal de salud. Contenido educativo de un enfermero en Bogotá.">
+<meta property="og:url" content="https://kikeelenfermero.github.io/">
+<meta property="og:image" content="https://kikeelenfermero.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d5c6c'/%3E%3Cpath d='M10 34h12l5-14 8 26 6-16 3 4h10' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -17,13 +30,39 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f7f7,#0d181b);--ink:light-dark(#10262b,#e4eef0);--soft:light-dark(#4a6268,#a6bcc1);
 --scrub:light-dark(#0d5c6c,#58b7c8);--scrub2:light-dark(#dcecef,#16323a);--acc:light-dark(#d9482a,#ff7b57);
---card:light-dark(#ffffff,#132327);--line:light-dark(#d3e0e3,#24393f)}
+--card:light-dark(#ffffff,#132327);--line:light-dark(#d3e0e3,#24393f);--z:1}
+:root.z2{--z:1.15}:root.z3{--z:1.3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px*var(--z))/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+h1{font-size:calc(clamp(32px,5vw,50px)*var(--z))}h2{font-size:calc(clamp(26px,3.4vw,34px)*var(--z))}h3{font-size:calc(20px*var(--z))}
+.hero p{font-size:calc(19px*var(--z))!important}
+.src{font-size:calc(14px*var(--z))!important}
+.aa{min-height:44px;min-width:56px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:8px 16px;border-radius:999px;border:2px solid #1f9d55;color:light-dark(#157a41,#5fd391);font-weight:700;text-decoration:none;font-size:calc(15px*var(--z))}
+.share:hover{background:light-dark(#e8f7ee,#12301f)}
+.share svg{width:20px;height:20px;flex:none}
+/* sellos */
+.oct{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:8px 0 18px}
+.oct figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;justify-items:center;text-align:center}
+.oct svg{width:110px;height:110px}
+.oct figcaption{font-size:calc(15px*var(--z));color:var(--soft)}
+/* chequeo de caídas */
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--scrub)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--scrub)}
+.meter{height:12px;border-radius:99px;background:var(--scrub2);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--scrub);transition:width .3s}
+/* calendario */
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.cal ol{list-style:none;padding:0;margin:0}
+.cal li{display:grid;grid-template-columns:4.2em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cal li b{font-size:calc(22px*var(--z));color:var(--scrub);line-height:1.1;white-space:nowrap}
+.cal li.today b{color:var(--acc)}
+.cal small{display:block;color:var(--soft)}
 p{margin:0 0 1em;max-width:68ch}a{color:var(--scrub)}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -43,7 +82,9 @@ button{cursor:pointer}
 .pick svg{width:52px;height:52px}
 /* cabecera */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+header .wrap{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo seg aa";gap:8px 16px;align-items:center;padding:10px max(5vw,16px)}
+header .logo{grid-area:logo}header .seg{grid-area:seg;justify-self:end}header .aa{grid-area:aa}
+@media(max-width:700px){header .wrap{grid-template-columns:1fr auto;grid-template-areas:"logo aa" "seg seg"}header .seg{justify-self:stretch}header .seg button{flex:1}.lg{display:none}html{scroll-padding-top:130px}}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
 .seg{display:flex;border:2px solid var(--scrub);border-radius:12px;overflow:hidden}
 .seg button{min-height:44px;padding:8px 14px;border:0;background:transparent;color:var(--scrub);font-weight:700}
@@ -135,9 +176,10 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    Kike el Enfermero
   </a>
   <nav class="seg" aria-label="Elegir sección">
-   <button data-go="pacientes" aria-pressed="false">Pacientes y cuidadores</button>
+   <button data-go="pacientes" aria-pressed="false">Pacientes<span class="lg"> y cuidadores</span></button>
    <button data-go="salud" aria-pressed="false">Personal de salud</button>
   </nav>
+  <button class="aa" id="aa" type="button" aria-label="Cambiar tamaño de la letra">A+</button>
  </div>
 </header>
 
@@ -150,7 +192,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
     <h1>Tu presión y tu azúcar, explicadas claro</h1>
     <p>Lo que le explico a mis pacientes en consulta, escrito para que lo leas con calma en casa y lo compartas con tu familia. Nada de esto reemplaza a tu médico ni a tu enfermera: te ayuda a llegar mejor preparado.</p>
     <div class="toc">
-     <a href="#alarma">Señales de alarma</a><a href="#presion">Tomarte la presión</a><a href="#registro">Mi registro</a><a href="#pie">Pie diabético</a><a href="#cita">Prepara tu cita</a><a href="#mitos">Mitos</a>
+     <a href="#alarma">Señales de alarma</a><a href="#presion">Tomarte la presión</a><a href="#registro">Mi registro</a><a href="#pie">Pie diabético</a><a href="#sellos">Sellos de advertencia</a><a href="#vacunas">Vacunas</a><a href="#caidas">Prevenir caídas</a><a href="#cita">Prepara tu cita</a><a href="#cuidador">Si cuidas a alguien</a><a href="#mitos">Mitos</a>
     </div>
    </div>
    <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de un tensiómetro digital con la línea del pulso">
@@ -248,6 +290,47 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   <p class="src" style="margin-top:14px">Fuente: IWGDF, guías internacionales de prevención del pie diabético.</p>
  </div></section>
 
+ <section class="band topic" id="sellos" data-share="Cómo leer los sellos de advertencia de los alimentos"><div class="wrap">
+  <h2>Cómo leer los sellos negros de los alimentos</h2>
+  <p>En Colombia, los productos empacados que tienen demasiado de algo que hace daño llevan en la cara principal del empaque un octágono negro con letras blancas. Los define la Resolución 2492 de 2022 del Ministerio de Salud. Son cinco:</p>
+  <div class="oct" id="oct"></div>
+  <div class="grid">
+   <div class="card"><h3>Si tienes hipertensión</h3><p>Fíjate primero en el sello de sodio. El sodio es el componente de la sal que sube la presión, y viene escondido en embutidos, sopas de sobre, enlatados, salsas y pasabocas de paquete.</p></div>
+   <div class="card"><h3>Si tienes diabetes</h3><p>Mira el sello de azúcares, sobre todo en jugos de caja, gaseosas, galletas y cereales. Un producto "integral" o "natural" en el empaque también puede tener exceso de azúcares.</p></div>
+   <div class="card"><h3>Para comprar mejor</h3><ul>
+    <li>Menos sellos es mejor. Si dudas entre dos productos, compara cuántos sellos tiene cada uno.</li>
+    <li>Las frutas, verduras, granos y carnes frescas no llevan sellos: son la base de una buena alimentación.</li>
+    <li>No tener sello no convierte a un producto en saludable; sigue leyendo la etiqueta.</li>
+   </ul></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuentes: Ministerio de Salud y Protección Social, Resolución 2492 de 2022 y material de etiquetado frontal de advertencia para adultos mayores.</p>
+ </div></section>
+
+ <section class="band topic" id="vacunas" data-share="Vacunas para mayores de 60 años en Colombia"><div class="wrap">
+  <h2>Vacunas para mayores de 60 años</h2>
+  <p>Las defensas del cuerpo se debilitan con los años, y una gripe que en un joven pasa en una semana puede terminar en hospitalización en un adulto mayor. En Colombia, el Programa Ampliado de Inmunizaciones (PAI) ofrece vacunas gratuitas para este grupo.</p>
+  <div class="grid">
+   <div class="card"><h3>Influenza</h3><p>Una vez al año, porque el virus cambia y la vacuna se actualiza cada temporada. Los mayores de 60 años están entre los grupos priorizados.</p></div>
+   <div class="card"><h3>COVID-19</h3><p>Hace parte del esquema del PAI. Pregunta en tu vacunatorio si te corresponde una dosis.</p></div>
+   <div class="card"><h3>Fiebre amarilla</h3><p>Desde 2025 también se aplica a mayores de 60 años que vivan o viajen a zonas de alto o muy alto riesgo, según los lineamientos de Minsalud. Si vas a viajar, pregunta antes.</p></div>
+   <div class="card"><h3>Otras según tu caso</h3><p>Tétanos, neumococo y otras vacunas dependen de tus condiciones de salud y de tu historial. Lleva tu carné de vacunación a la cita y pregunta cuáles te faltan.</p></div>
+  </div>
+  <p style="margin-top:14px">Guarda bien tu carné, o pide que te lo actualicen si lo perdiste. Es la única forma de saber qué te falta.</p>
+  <p class="src">Fuentes: Ministerio de Salud y Protección Social, esquema de vacunación PAI 2026 y lineamientos de vacunación contra influenza estacional 2026.</p>
+ </div></section>
+
+ <section class="band topic" id="caidas" data-share="Lista para prevenir caídas en casa"><div class="wrap">
+  <h2>Prevenir caídas en casa</h2>
+  <p>Las caídas son una de las principales causas de lesiones en personas mayores, y la mayoría pasan dentro de la casa. Las causan, entre otras cosas, algunos medicamentos, la falta de actividad física, la pérdida de equilibrio y un entorno inseguro. Recorre la casa con esta lista y marca lo que ya está resuelto.</p>
+  <div class="card">
+   <div class="meter" aria-hidden="true"><i id="cm"></i></div>
+   <p id="cmt" style="margin:0 0 12px;font-weight:700"></p>
+   <ul class="check" id="chk"></ul>
+   <div class="row no-print"><button class="btn ghost" type="button" id="cr">Borrar marcas</button></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuentes: OMS, hoja informativa sobre caídas; CDC, programa STEADI de prevención de caídas.</p>
+ </div></section>
+
  <section class="band topic" id="cita"><div class="wrap">
   <h2>Prepara tu cita de control</h2>
   <p>La consulta es corta. Llegar preparado hace que te rinda el doble.</p>
@@ -259,6 +342,29 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    <li>Al final, repite con tus palabras lo que te explicaron. Si algo no quedó claro, pregunta otra vez.</li>
    <li>Si puedes, ve con un familiar o cuidador.</li>
   </ul></div>
+ </div></section>
+
+ <section class="band topic" id="cuidador" data-share="Si cuidas a alguien, también tienes que cuidarte"><div class="wrap">
+  <h2>Si cuidas a alguien, también tienes que cuidarte</h2>
+  <p>Cuidar a un familiar con una enfermedad crónica es un trabajo de tiempo completo que casi nadie ve. Cuando el cuidador se agota, sufren los dos. Pedir ayuda no es abandonar a nadie.</p>
+  <div class="grid">
+   <div class="card"><h3>Señales de que estás llegando al límite</h3><ul>
+    <li>Cansancio que no se quita aunque duermas.</li>
+    <li>Irritabilidad, ganas de llorar o tristeza frecuente.</li>
+    <li>Dejaste de ver a tus amigos o de hacer lo que te gustaba.</li>
+    <li>Descuidas tus propias citas, tus exámenes o tus medicamentos.</li>
+    <li>Problemas para dormir o dolores que antes no tenías.</li>
+   </ul></div>
+   <div class="card"><h3>Lo que ayuda</h3><ul>
+    <li>Repartir tareas con la familia, aunque sea un día a la semana.</li>
+    <li>Tener un rato propio cada día, por corto que sea.</li>
+    <li>Mantener tus propios controles de salud al día.</li>
+    <li>Aprender sobre la enfermedad de tu familiar: entender reduce la angustia.</li>
+    <li>Hablar con alguien de confianza o con un grupo de cuidadores.</li>
+   </ul></div>
+   <div class="card"><h3>Cuándo pedir ayuda profesional</h3><p>Si la tristeza, la ansiedad o el agotamiento no te dejan funcionar, consulta con tu EPS: la salud mental del cuidador también se atiende. En una emergencia, llama a la Línea 123.</p></div>
+  </div>
+  <p class="src" style="margin-top:14px">Fuente: Organización Panamericana de la Salud, cuidados de largo plazo y apoyo a cuidadores de personas mayores.</p>
  </div></section>
 
  <section class="band topic" id="mitos"><div class="wrap">
@@ -280,7 +386,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
     <h1>Práctica clínica con fundamento, para el día a día</h1>
     <p>Herramientas que uso con pacientes crónicos en consulta ambulatoria, resumidas y con su fuente para que vayas al original. Pensado para enfermería, auxiliares y el resto del equipo.</p>
     <div class="toc">
-     <a href="#tecnica">Toma estandarizada de PA</a><a href="#teach">Teach-back</a><a href="#seguridad">Seguridad del paciente</a><a href="#homologacion">Enfermeros extranjeros</a><a href="#fuentes">Fuentes</a>
+     <a href="#calendario">Días mundiales de salud</a><a href="#tecnica">Toma estandarizada de PA</a><a href="#teach">Teach-back</a><a href="#seguridad">Seguridad del paciente</a><a href="#homologacion">Enfermeros extranjeros</a><a href="#fuentes">Fuentes</a>
     </div>
    </div>
    <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de una lista de chequeo clínica con línea de pulso">
@@ -296,6 +402,13 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    </svg>
   </div>
  </div>
+
+ <section class="band topic" id="calendario" data-share="Días mundiales de salud del mes"><div class="wrap">
+  <h2>Días mundiales de salud</h2>
+  <p>Fechas para planear charlas, carteleras, jornadas y contenido educativo. Se actualiza solo con el mes en curso y el siguiente.</p>
+  <div class="cal" id="cal"></div>
+  <p class="src" style="margin-top:14px">Fuentes: OMS, campañas mundiales de salud; Naciones Unidas, días internacionales; y las federaciones internacionales que promueven cada fecha.</p>
+ </div></section>
 
  <section class="band topic" id="tecnica"><div class="wrap">
   <h2>Toma estandarizada de la presión arterial</h2>
@@ -364,6 +477,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   <p><b>Sobre mí.</b> Soy Enrique Perera, Kike. Enfermero venezolano con título convalidado en Colombia, vivo en Bogotá y trabajo con pacientes crónicos, coordinación de servicios, calidad y seguridad del paciente.</p>
   <p><b>Aviso importante.</b> Este contenido es educativo. No da diagnósticos ni dosis de medicamentos y no reemplaza la consulta con tu equipo de salud. En una emergencia llama a la Línea 123.</p>
   <p><b>Contacto.</b> WhatsApp: <a href="https://wa.me/message/YL7SBQMBXCRLA1" target="_blank" rel="noopener">escríbeme aquí</a>. Correo: <a href="mailto:enriqueapv29@gmail.com">enriqueapv29@gmail.com</a>. Sígueme en <a href="https://www.instagram.com/kike_el_enfermero" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.threads.com/@kike_el_enfermero" target="_blank" rel="noopener">Threads</a>: @kike_el_enfermero.</p>
+  <p><b>Privacidad.</b> Esta página cuenta las visitas de forma anónima con GoatCounter, sin cookies y sin guardar datos personales. Lo que anotes en el registro de presión o en la lista de caídas se queda solo en tu teléfono o computador.</p>
   <p style="opacity:.7">© <span id="yr"></span> Kike el Enfermero</p>
  </div>
 </footer>
@@ -399,13 +513,17 @@ const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views={pacientes:$('#v-pacientes'),salud:$('#v-salud')};
-const anchors={pacientes:['alarma','presion','registro','pie','cita','mitos'],salud:['tecnica','teach','seguridad','homologacion']};
+const anchors={pacientes:['alarma','presion','registro','pie','sellos','vacunas','caidas','cita','cuidador','mitos'],salud:['calendario','tecnica','teach','seguridad','homologacion']};
+const SITE='https://kikeelenfermero.github.io/';
+const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title})}catch(e){}};
 
 function show(p,scroll){
  if(!views[p]){$('#gate').classList.remove('hide');$('#site').classList.add('hide');return}
  $('#gate').classList.add('hide');$('#site').classList.remove('hide');
  for(const k in views)views[k].classList.toggle('hide',k!==p);
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===p));
+ if(store.get(KEY)!==p||!show.done)gc('/'+p,p==='salud'?'Personal de salud':'Pacientes y cuidadores');
+ show.done=true;
  store.set(KEY,p);
  if(scroll)window.scrollTo(0,0);
 }
@@ -446,6 +564,62 @@ $('#cp').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(t);$('#msg').textContent='Copiado. Pégalo en WhatsApp o en un correo.'}catch(e){$('#msg').textContent='Tu navegador no dejó copiar. Toma una captura de pantalla de la tabla.'}
 });
 $('#pr').addEventListener('click',()=>{try{window.print()}catch(e){$('#msg').textContent='Aquí no se puede imprimir. Usa la opción de imprimir de tu navegador.'}});
+/* compartir por WhatsApp en cada tema */
+const waIcon='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#1f9d55"/><path d="M12.2 10.2c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.7-.4-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.3.1-.5 0-.7l-1.8-3.6z" fill="#fff"/></svg>';
+document.querySelectorAll('section.topic').forEach(s=>{
+ if(s.id==='homologacion')return;
+ const t=s.dataset.share||(s.querySelector('h2,h3')||{}).textContent||'Kike el Enfermero';
+ const a=document.createElement('a');
+ a.className='share no-print';a.target='_blank';a.rel='noopener';
+ a.href='https://wa.me/?text='+encodeURIComponent(t+' | Kike el Enfermero\n'+SITE+'#'+s.id);
+ a.innerHTML=waIcon+'<span>Compartir por WhatsApp</span>';
+ a.addEventListener('click',()=>gc('/compartir/'+s.id,'Compartió: '+t));
+ s.querySelector('.wrap').appendChild(a);
+});
+
+/* tamaño de letra */
+const sizes=['','z2','z3'],labels=['A+','A++','A'];
+let zi=+(store.get('kike-letra')||0)%3;
+const applyZ=()=>{document.documentElement.classList.remove('z2','z3');if(sizes[zi])document.documentElement.classList.add(sizes[zi]);$('#aa').textContent=labels[zi];$('#aa').setAttribute('aria-label',zi===2?'Volver al tamaño normal de letra':'Agrandar la letra')};
+applyZ();
+$('#aa').addEventListener('click',()=>{zi=(zi+1)%3;store.set('kike-letra',zi);applyZ()});
+
+/* sellos de advertencia */
+const seals=[['EXCESO EN','SODIO','Sube la presión arterial.'],['EXCESO EN','AZÚCARES','Relacionado con diabetes, obesidad y caries.'],['EXCESO EN','GRASAS SATURADAS','Aumentan el riesgo de enfermedad del corazón.'],['EXCESO EN','GRASAS TRANS','Aumentan el riesgo de enfermedad del corazón.'],['CONTIENE','EDULCORANTE','Sustancias que endulzan y no son azúcar.']];
+const octPts='30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30';
+$('#oct').innerHTML=seals.map(([a,b,c])=>{
+ const w=b.split(' ');const lines=w.length>1?w:[b];
+ const fs=b.length>9?10:12;
+ const t=lines.map((l,i)=>`<text x="50" y="${50+(i-(lines.length-1)/2)*13+4}" font-size="${fs}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">${esc(l)}</text>`).join('');
+ return `<figure><svg viewBox="0 0 100 100" role="img" aria-label="Sello ${esc(a+' '+b)}"><polygon points="${octPts}" fill="#111"/><polygon points="${octPts}" fill="none" stroke="#fff" stroke-width="2.5" transform="translate(50 50) scale(.9) translate(-50 -50)"/><text x="50" y="26" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">${esc(a)}</text>${t}<text x="50" y="84" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">MINSALUD</text></svg><figcaption>${esc(c)}</figcaption></figure>`;
+}).join('');
+
+/* lista de caídas */
+const items=['Pisos despejados: sin tapetes sueltos, cables ni objetos en el camino.','Buena luz en pasillos y escaleras, y una lucecita de noche camino al baño.','Escaleras con pasamanos firme, ojalá a ambos lados.','Barras de apoyo en la ducha y junto al sanitario.','Tapete antideslizante dentro y fuera de la ducha.','Lo de uso diario a la altura de la mano, sin tener que subirse a sillas.','Zapatos cerrados, que ajusten bien y con suela antideslizante. Nada de chanclas sueltas.','Levantarse despacio: sentarse primero en la cama un momento antes de ponerse de pie.','Revisión de la vista al menos una vez al año.','Revisar con el equipo de salud si algún medicamento da mareo o sueño.','Hacer ejercicio de fuerza y equilibrio, según lo que le indiquen.','Tener a mano un teléfono o una forma de pedir ayuda si se cae.'];
+let ck={};try{ck=JSON.parse(store.get('kike-caidas')||'{}')}catch(e){ck={}}
+$('#chk').innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+const upd=()=>{const n=items.filter((_,i)=>ck[i]).length;$('#cm').style.width=(n/items.length*100)+'%';$('#cmt').textContent=n===items.length?'Todo revisado. Repite la revisión cada cierto tiempo.':`${n} de ${items.length} resueltos`};
+$('#chk').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;ck[i]=e.target.checked;store.set('kike-caidas',JSON.stringify(ck));upd()});
+$('#cr').addEventListener('click',()=>{ck={};store.set('kike-caidas','{}');document.querySelectorAll('#chk input').forEach(x=>x.checked=false);upd()});
+upd();
+
+/* calendario de días mundiales */
+const days=[
+[1,30,'Día Mundial de las Enfermedades Tropicales Desatendidas','OMS'],[2,4,'Día Mundial contra el Cáncer',''],[3,3,'Día Mundial de la Audición','OMS'],[3,4,'Día Mundial de la Obesidad',''],[3,21,'Día Mundial del Síndrome de Down','ONU'],[3,24,'Día Mundial de la Tuberculosis','OMS'],
+[4,2,'Día Mundial de Concienciación sobre el Autismo','ONU'],[4,7,'Día Mundial de la Salud','OMS'],[4,11,'Día Mundial del Parkinson',''],[4,25,'Día Mundial del Paludismo','OMS'],[4,28,'Día Mundial de la Seguridad y Salud en el Trabajo','OIT'],
+[5,5,'Día Mundial de la Higiene de Manos','OMS'],[5,12,'Día Internacional de la Enfermería',''],[5,17,'Día Mundial de la Hipertensión',''],[5,31,'Día Mundial Sin Tabaco','OMS'],
+[6,14,'Día Mundial del Donante de Sangre','OMS'],[6,15,'Toma de conciencia del abuso y maltrato en la vejez','ONU'],[7,28,'Día Mundial contra la Hepatitis','OMS'],[8,1,'Inicia la Semana Mundial de la Lactancia Materna (1 al 7)',''],
+[9,17,'Día Mundial de la Seguridad del Paciente','OMS'],[9,21,'Día Mundial del Alzhéimer',''],[9,29,'Día Mundial del Corazón',''],
+[10,1,'Día Internacional de las Personas de Edad','ONU'],[10,10,'Día Mundial de la Salud Mental',''],[10,24,'Día Mundial contra la Poliomielitis',''],
+[11,12,'Día Mundial de la Neumonía',''],[11,14,'Día Mundial de la Diabetes','OMS'],[11,18,'Inicia la Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (18 al 24)','OMS'],
+[12,1,'Día Mundial del Sida','OMS'],[12,3,'Día Internacional de las Personas con Discapacidad','ONU'],[12,12,'Día de la Cobertura Sanitaria Universal','ONU']];
+const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const now=new Date(),cm=now.getMonth()+1,cd=now.getDate();
+$('#cal').innerHTML=[cm,cm%12+1].map((m,k)=>{
+ const l=days.filter(d=>d[0]===m);
+ return `<div class="card"><h3>${k?'El próximo mes: ':'Este mes: '}${meses[m-1]}</h3><ol>${l.length?l.map(d=>`<li class="${!k&&d[1]===cd?'today':''}"><b>${d[1]} ${meses[m-1].slice(0,3)}</b><span>${esc(d[2])}${d[3]?`<small>${esc(d[3])}</small>`:''}${!k&&d[1]===cd?'<small>Es hoy</small>':''}</span></li>`).join(''):'<li><b>—</b><span>Sin fechas destacadas en la lista.</span></li>'}</ol></div>`;
+}).join('');
+
 /* botón de contacto */
 const dm=$('#dockMore'),dp=$('#dockPanel');
 dm.addEventListener('click',()=>{const o=dm.getAttribute('aria-expanded')!=='true';dm.setAttribute('aria-expanded',o);dp.classList.toggle('hide',!o)});
@@ -455,5 +629,6 @@ $('#yr').textContent=new Date().getFullYear();
 render();route();
 }
 </script>
+<script data-goatcounter="https://kikeelenfermero.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
