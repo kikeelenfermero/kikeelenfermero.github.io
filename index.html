@@ -140,6 +140,19 @@ footer a{color:#8fd3df}footer p{font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pick button{transition:none}.pulse{animation:none!important}}
 .pulse{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.6s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+/* ilustraciones */
+:root{--skin:light-dark(#efcdb5,#b98f76);--skinl:light-dark(#b88d72,#7d5c49)}
+.illo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;margin:8px 0 22px}
+.illo svg{width:100%;height:auto;max-height:420px}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.legend li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.legend i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.feet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:8px 0 22px}
+.feet figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.feet svg{width:100%;height:auto;aspect-ratio:4/3}
+.feet figcaption{font-weight:700;text-align:center}
+.feet figcaption small{display:block;font-weight:400;color:var(--soft)}
+@media(max-width:760px){.illo{grid-template-columns:1fr}}
 /* contacto fijo */
 .dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:grid;justify-items:end;gap:10px}
 .dock .wa{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.25)}
@@ -242,6 +255,56 @@ footer a{color:#8fd3df}footer p{font-size:15px}
  <section class="band topic" id="presion"><div class="wrap">
   <h2>Cómo tomarte bien la presión en casa</h2>
   <p>Una toma mal hecha puede dar un número muy distinto al real. Estos pasos son los que recomiendan la OPS (iniciativa HEARTS) y la American Heart Association.</p>
+  <div class="card illo">
+   <svg viewBox="0 0 420 350" role="img" aria-label="Persona sentada tomándose la presión: espalda apoyada, brazo sobre la mesa a la altura del corazón, piernas sin cruzar y pies en el piso">
+    <line x1="10" y1="332" x2="410" y2="332" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+    <!-- silla -->
+    <g fill="var(--soft)" opacity=".45">
+     <rect x="104" y="86" width="14" height="140" rx="7"/>
+     <rect x="104" y="214" width="122" height="14" rx="7"/>
+     <rect x="108" y="226" width="10" height="106" rx="5"/>
+     <rect x="212" y="226" width="10" height="106" rx="5"/>
+    </g>
+    <!-- mesa -->
+    <rect x="236" y="164" width="168" height="12" rx="6" fill="var(--soft)" opacity=".55"/>
+    <rect x="384" y="176" width="10" height="156" rx="5" fill="var(--soft)" opacity=".55"/>
+    <!-- tensiómetro -->
+    <rect x="344" y="122" width="50" height="42" rx="9" fill="var(--card)" stroke="var(--scrub)" stroke-width="4"/>
+    <path d="M352 145h8l4-9 6 17 4-10 3 4h7" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- persona -->
+    <g fill="var(--scrub)">
+     <circle cx="150" cy="72" r="24" fill="var(--skin)"/>
+     <rect x="139" y="92" width="22" height="16" rx="6" fill="var(--skin)"/>
+     <rect x="120" y="102" width="56" height="112" rx="24"/>
+     <rect x="140" y="182" width="114" height="36" rx="17"/>
+     <rect x="226" y="196" width="32" height="116" rx="15"/>
+     <rect x="224" y="302" width="64" height="26" rx="12" fill="var(--ink)" opacity=".8"/>
+    </g>
+    <path d="M160 124 L232 150" stroke="var(--scrub)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M232 151 L322 151" stroke="var(--skin)" stroke-width="20" stroke-linecap="round"/>
+    <!-- brazalete -->
+    <path d="M186 133 L214 143" stroke="var(--acc)" stroke-width="32" stroke-linecap="butt"/>
+    <path d="M206 128 C240 96 320 100 352 130" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".6"/>
+    <!-- línea del corazón -->
+    <line x1="132" y1="140" x2="410" y2="140" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+    <path d="M144 134c-4-6 4-10 7-4 3-6 11-2 7 4l-7 7z" fill="var(--acc)"/>
+    <!-- marcadores -->
+    <g font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+     <circle cx="80" cy="150" r="14" fill="var(--acc)"/><text x="80" y="155">1</text>
+     <circle cx="200" cy="96" r="14" fill="var(--acc)"/><text x="200" y="101">2</text>
+     <circle cx="290" cy="196" r="14" fill="var(--acc)"/><text x="290" y="201">3</text>
+     <circle cx="284" cy="262" r="14" fill="var(--acc)"/><text x="284" y="267">4</text>
+     <circle cx="316" cy="304" r="14" fill="var(--acc)"/><text x="316" y="309">5</text>
+    </g>
+   </svg>
+   <ol class="legend">
+    <li><i>1</i><span>Espalda apoyada en el respaldo de la silla.</span></li>
+    <li><i>2</i><span>Brazalete sobre la piel, a la altura del corazón (la línea punteada).</span></li>
+    <li><i>3</i><span>Brazo descansando sobre la mesa, sin hacer fuerza.</span></li>
+    <li><i>4</i><span>Piernas sin cruzar.</span></li>
+    <li><i>5</i><span>Pies planos en el piso.</span></li>
+   </ol>
+  </div>
   <div class="grid">
    <div class="card"><h3>Antes</h3><ol class="steps">
     <li>Nada de café, cigarrillo ni ejercicio en los 30 minutos previos.</li>
@@ -285,6 +348,52 @@ footer a{color:#8fd3df}footer p{font-size:15px}
  <section class="band topic" id="pie"><div class="wrap">
   <h2>Pie diabético: cinco minutos al día</h2>
   <p>La diabetes puede quitarle sensibilidad a los pies, y una herida pequeña puede pasar desapercibida. Revisarlos todos los días es de lo más sencillo y efectivo que existe.</p>
+  <div class="feet">
+   <figure>
+    <svg viewBox="0 0 200 150" role="img" aria-label="Planta del pie reflejada en un espejo en el piso">
+     <ellipse cx="100" cy="132" rx="72" ry="12" fill="var(--scrub2)" stroke="var(--scrub)" stroke-width="3"/>
+     <path d="M70 128l14-20M100 128v-22M130 128l-14-20" stroke="var(--scrub)" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>
+     <g fill="var(--skin)" stroke="var(--skinl)" stroke-width="2">
+      <path d="M100 24c22 0 34 20 32 44-2 26-10 34-12 40-3 8-36 8-40 0-3-6-12-16-12-42 0-24 10-42 32-42z"/>
+      <circle cx="78" cy="22" r="8"/><circle cx="94" cy="15" r="6"/><circle cx="108" cy="15" r="5.5"/><circle cx="120" cy="19" r="5"/><circle cx="130" cy="27" r="4.5"/>
+     </g>
+     <circle cx="112" cy="78" r="7" fill="none" stroke="var(--acc)" stroke-width="3"/>
+    </svg>
+    <figcaption>Mira la planta<small>Con un espejo en el piso, o pide a alguien que te ayude.</small></figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 150" role="img" aria-label="Dedos del pie separados, revisados con una lupa">
+     <g fill="var(--skin)" stroke="var(--skinl)" stroke-width="2">
+      <rect x="44" y="70" width="112" height="90" rx="34"/>
+      <ellipse cx="62" cy="62" rx="16" ry="21"/><ellipse cx="90" cy="56" rx="11" ry="14"/><ellipse cx="112" cy="58" rx="10" ry="13"/><ellipse cx="131" cy="63" rx="9" ry="12"/><ellipse cx="147" cy="72" rx="8" ry="10"/>
+     </g>
+     <circle cx="102" cy="60" r="23" fill="var(--card)" fill-opacity=".35" stroke="var(--acc)" stroke-width="5"/>
+     <path d="M118 77l24 24" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <figcaption>Revisa entre los dedos<small>Busca grietas, hongos, ampollas o heridas.</small></figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 150" role="img" aria-label="Toalla secando entre los dedos del pie">
+     <g fill="var(--skin)" stroke="var(--skinl)" stroke-width="2">
+      <rect x="44" y="70" width="112" height="90" rx="34"/>
+      <ellipse cx="62" cy="62" rx="16" ry="21"/><ellipse cx="90" cy="56" rx="11" ry="14"/><ellipse cx="112" cy="58" rx="10" ry="13"/><ellipse cx="131" cy="63" rx="9" ry="12"/><ellipse cx="147" cy="72" rx="8" ry="10"/>
+     </g>
+     <path d="M70 18 C82 40 74 80 92 112 L112 104 C96 74 104 36 90 12 Z" fill="var(--scrub2)" stroke="var(--scrub)" stroke-width="3"/>
+     <path d="M80 30l12-4M82 52l12-4M86 74l12-4M92 96l12-4" stroke="var(--scrub)" stroke-width="2" opacity=".6"/>
+    </svg>
+    <figcaption>Sécalos bien entre los dedos<small>La humedad favorece los hongos y las infecciones.</small></figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 150" role="img" aria-label="Dedo gordo con la uña cortada recta y una lima limando el borde">
+     <rect x="56" y="24" width="84" height="130" rx="40" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+     <path d="M70 40h56v34c0 10-8 16-28 16s-28-6-28-16z" fill="light-dark(#fff6f0,#e9d6c9)" stroke="var(--skinl)" stroke-width="2"/>
+     <line x1="62" y1="36" x2="134" y2="36" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 5"/>
+     <rect x="132" y="18" width="16" height="92" rx="5" transform="rotate(32 140 64)" fill="var(--soft)" opacity=".8"/>
+     <path d="M136 36l8 4M134 46l8 4M132 56l8 4" stroke="var(--card)" stroke-width="2" transform="rotate(32 140 64)"/>
+    </svg>
+    <figcaption>Uñas rectas y bordes limados<small>Sin cortar las esquinas ni dejarlas muy cortas.</small></figcaption>
+   </figure>
+  </div>
   <div class="grid">
    <div class="card"><h3>Cada día</h3><ul>
     <li>Mira la planta y entre los dedos. Si no alcanzas, usa un espejo o pide ayuda.</li>
