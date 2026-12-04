@@ -387,7 +387,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
     <h1>Práctica clínica con fundamento, para el día a día</h1>
     <p>Herramientas que uso con pacientes crónicos en consulta ambulatoria, resumidas y con su fuente para que vayas al original. Pensado para enfermería, auxiliares y el resto del equipo.</p>
     <div class="toc">
-     <a href="#calendario">Días mundiales de salud</a><a href="#tecnica">Toma estandarizada de PA</a><a href="#teach">Que el paciente te lo explique</a><a href="#seguridad">Seguridad del paciente</a><a href="#homologacion">Enfermeros extranjeros</a><a href="#fuentes">Fuentes</a>
+     <a href="#calendario">Días mundiales de salud</a><a href="#tecnica">Toma estandarizada de PA</a><a href="#explica">Que el paciente te lo explique</a><a href="#seguridad">Seguridad del paciente</a><a href="#homologacion">Enfermeros extranjeros</a><a href="#fuentes">Fuentes</a>
     </div>
    </div>
    <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de una lista de chequeo clínica con línea de pulso">
@@ -432,7 +432,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   <p class="src" style="margin-top:14px">Fuente: OPS, HEARTS en las Américas, paquete técnico de medición de la presión arterial.</p>
  </div></section>
 
- <section class="band topic" id="teach"><div class="wrap">
+ <section class="band topic" id="explica"><div class="wrap">
   <h2>Que el paciente te lo explique con sus palabras</h2>
   <p>Preguntar "¿entendió?" casi siempre recibe un sí. Funciona mucho mejor pedirle al paciente que nos cuente con sus propias palabras lo que acabamos de enseñarle. No es un examen para él: es la forma de comprobar si nosotros nos explicamos bien. Si algo falla, el problema fue de la explicación, no del paciente: se explica de otra forma y se vuelve a confirmar.</p>
   <div class="grid">
@@ -514,7 +514,7 @@ const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views={pacientes:$('#v-pacientes'),salud:$('#v-salud')};
-const anchors={pacientes:['alarma','presion','registro','pie','sellos','vacunas','caidas','cita','cuidador','mitos'],salud:['calendario','tecnica','teach','seguridad','homologacion']};
+const anchors={pacientes:['alarma','presion','registro','pie','sellos','vacunas','caidas','cita','cuidador','mitos'],salud:['calendario','tecnica','explica','seguridad','homologacion']};
 const SITE='https://kikeelenfermero.github.io/';
 const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title})}catch(e){}};
 
