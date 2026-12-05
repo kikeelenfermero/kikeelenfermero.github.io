@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0d5c6c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kike el Enfermero">
-<meta property="og:title" content="Kike el Enfermero: salud explicada claro y con fuentes">
+<meta property="og:title" content="Kike el Enfermero: información de salud en palabras sencillas">
 <meta property="og:description" content="Presión, azúcar, cuidados en casa y recursos para personal de salud. Contenido educativo de un enfermero en Bogotá.">
 <meta property="og:url" content="https://kikeelenfermero.github.io/">
 <meta property="og:image" content="https://kikeelenfermero.github.io/og.jpg">
@@ -153,6 +153,47 @@ footer a{color:#8fd3df}footer p{font-size:15px}
 .feet figcaption{font-weight:700;text-align:center}
 .feet figcaption small{display:block;font-weight:400;color:var(--soft)}
 @media(max-width:760px){.illo{grid-template-columns:1fr}}
+/* cuadros de temas */
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.hub .grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.hub h3{font-size:calc(15px*var(--z));margin:0 0 8px;color:var(--soft);font-weight:700}
+.hub ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.hub a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 10px;margin:0 -10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.hub a:hover{background:var(--scrub2)}
+.hub a::after{content:"›";color:var(--scrub);font-size:22px;line-height:1}
+.hub .chan{background:light-dark(#e9f7ef,#10281b);border-color:light-dark(#b9e3c9,#1f5236)}
+.hub .chan p{margin:0 0 12px;font-size:calc(15px*var(--z))}
+.hub .chan .btn{background:#1f9d55;border-color:#1f9d55;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hub a.btn::after{content:none}.hub .chan a.btn{margin:0;justify-content:center;font-weight:700}
+.hub .chan .btn.ghost{background:transparent;color:light-dark(#157a41,#5fd391)}
+.gl{padding:22px max(5vw,16px) 0}.gl p{max-width:1180px;margin:0 auto;font-weight:700;color:var(--scrub);font-size:calc(14px*var(--z));letter-spacing:.02em}
+section.topic{border-top:0;padding-top:8px;padding-bottom:8px}
+section.topic#alarma{padding-top:clamp(20px,3vw,36px)}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:18px}
+details.box>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:18px 22px;min-height:64px}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary h2{margin:0;font-size:calc(clamp(20px,2.4vw,24px)*var(--z))}
+details.box>summary .sub{grid-column:1;color:var(--soft);font-size:calc(15px*var(--z))}
+details.box>summary .chev{grid-column:2;grid-row:1/span 2;width:40px;height:40px;border-radius:50%;background:var(--scrub2);color:var(--scrub);display:grid;place-items:center;font-size:22px;transition:transform .2s}
+details.box[open]>summary .chev{transform:rotate(180deg)}
+details.box[open]>summary{border-bottom:1px solid var(--line)}
+details.box>.inner{padding:18px 22px 22px}
+details.box .card{background:var(--bg)}
+.tip{margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.tip h3{color:var(--ink)!important;margin-bottom:.3em}.tip p{margin:0}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pts button{min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-align:left;font-weight:700}
+.pts button[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff1ec,#2a1712)}
+.pts button small{display:block;font-weight:400;color:var(--soft)}
+.ptsr{font-weight:700;margin:12px 0 0}
+/* ajustes de lectura */
+.aa{position:relative}
+.prefs{position:absolute;top:calc(100% + 8px);right:max(5vw,16px);z-index:30;width:min(320px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgb(0 0 0/.22);padding:16px;display:grid;gap:14px}
+.prefs b{display:block;margin-bottom:6px}
+.prefs .opts{display:flex;border:2px solid var(--scrub);border-radius:12px;overflow:hidden}
+.prefs .opts button{flex:1;min-height:44px;border:0;background:transparent;color:var(--scrub);font-weight:700;padding:6px 4px}
+.prefs .opts button[aria-pressed=true]{background:var(--scrub);color:light-dark(#fff,#08262d)}
+header{position:sticky}header .wrap{position:relative}
 /* contacto fijo */
 .dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:grid;justify-items:end;gap:10px}
 .dock .wa{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.25)}
@@ -207,7 +248,11 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    <button data-go="salud" aria-pressed="false">Personal de salud</button>
   </nav>
   <a class="me" href="#sobre-mi" id="meLink" aria-label="Sobre mí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sobre mí</span></a>
-  <button class="aa" id="aa" type="button" aria-label="Cambiar tamaño de la letra">A+</button>
+  <button class="aa" id="aa" type="button" aria-expanded="false" aria-controls="prefs" aria-label="Ajustes de lectura: tamaño de letra y modo claro u oscuro">Aa</button>
+  <div class="prefs hide" id="prefs">
+   <div><b>Tamaño de letra</b><div class="opts" id="optZ"><button type="button" data-z="0">Normal</button><button type="button" data-z="1">Grande</button><button type="button" data-z="2">Muy grande</button></div></div>
+   <div><b>Modo de pantalla</b><div class="opts" id="optT"><button type="button" data-t="">Automático</button><button type="button" data-t="light">Claro</button><button type="button" data-t="dark">Oscuro</button></div></div>
+  </div>
  </div>
 </header>
 
@@ -217,11 +262,8 @@ footer a{color:#8fd3df}footer p{font-size:15px}
  <div class="band hero">
   <div class="wrap">
    <div>
-    <h1>Tu presión y tu azúcar, explicadas claro</h1>
+    <h1>Tu presión y tu azúcar, en palabras sencillas</h1>
     <p>Lo que le explico a mis pacientes en consulta, escrito para que lo leas con calma en casa y lo compartas con tu familia. Nada de esto reemplaza a tu médico ni a tu enfermera: te ayuda a llegar mejor preparado.</p>
-    <div class="toc">
-     <a href="#alarma">Señales de alarma</a><a href="#presion">Tomarte la presión</a><a href="#registro">Mi registro</a><a href="#pie">Pie diabético</a><a href="#sellos">Sellos de advertencia</a><a href="#vacunas">Vacunas</a><a href="#caidas">Prevenir caídas</a><a href="#cita">Prepara tu cita</a><a href="#cuidador">Si cuidas a alguien</a><a href="#mitos">Mitos</a>
-    </div>
    </div>
    <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de un tensiómetro digital con la línea del pulso">
     <ellipse cx="200" cy="272" rx="150" ry="14" fill="var(--line)"/>
@@ -237,6 +279,8 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   </div>
  </div>
 
+ <div class="band" style="padding-bottom:8px"><div class="wrap hub" id="hubP"></div></div>
+
  <section class="band topic" id="alarma"><div class="wrap">
   <div class="alert">
    <h3>Ve a urgencias o llama a la Línea 123 si aparece alguna de estas señales</h3>
@@ -248,7 +292,11 @@ footer a{color:#8fd3df}footer p{font-size:15px}
     <li>Confusión, mucha somnolencia o desmayo.</li>
     <li>En personas con diabetes: sudor frío, temblor, palpitaciones o confusión. Si te enseñaron qué hacer en ese caso, hazlo; si no mejora rápido, busca ayuda.</li>
    </ul>
-   <p class="src" style="margin:0">Fuentes: OMS, hojas informativas sobre hipertensión y diabetes; American Heart Association.</p>
+   <div class="tip">
+    <h3>Si tienes diabetes y glucómetro en casa</h3>
+    <p>Mídete la glucosa apenas aparezcan estos síntomas, anota el resultado y díselo al personal de salud cuando te atiendan. Un valor por debajo de 70 mg/dL se considera bajo (hipoglucemia).</p>
+   </div>
+   <p class="src" style="margin:0">Fuentes: OMS, hojas informativas sobre hipertensión y diabetes; American Heart Association; Asociación Americana de Diabetes (ADA), clasificación de la hipoglucemia.</p>
   </div>
  </div></section>
 
@@ -415,6 +463,54 @@ footer a{color:#8fd3df}footer p{font-size:15px}
   <p class="src" style="margin-top:14px">Fuentes: IWGDF, guías internacionales de prevención del pie diabético; NIDDK (Institutos Nacionales de Salud de EE. UU.), diabetes y problemas de los pies; NHS, recomendaciones de cuidado de uñas en diabetes.</p>
  </div></section>
 
+ <section class="band topic" id="sensibilidad" data-share="Prueba de sensibilidad en los pies para hacer en casa"><div class="wrap">
+  <h2>Prueba de sensibilidad en los pies</h2>
+  <p>Una prueba sencilla para hacer en casa con ayuda de un familiar o cuidador. Sirve para darse cuenta a tiempo de si los pies están perdiendo sensibilidad, algo frecuente en la diabetes. No necesita ningún equipo: solo el dedo índice de quien ayuda.</p>
+  <div class="card illo">
+   <svg viewBox="0 0 330 230" role="img" aria-label="Los dos pies vistos desde arriba, con tres puntos marcados en cada uno: dedo gordo, tercer dedo y dedo pequeño">
+     <g transform="translate(10 0)">
+      <path d="M40 60c0-22 16-30 34-30 22 0 40 8 40 34 0 40-8 70-10 100-2 30-12 44-34 44s-30-16-30-40c0-40 0-70 0-108z" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="54" cy="30" rx="13" ry="16" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="78" cy="22" rx="8" ry="10" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="94" cy="24" rx="7.5" ry="9.5" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="107" cy="30" rx="7" ry="9" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="117" cy="40" rx="6" ry="8" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+     </g>
+     <g transform="translate(170 0) scale(-1 1) translate(-150 0)">
+      <path d="M40 60c0-22 16-30 34-30 22 0 40 8 40 34 0 40-8 70-10 100-2 30-12 44-34 44s-30-16-30-40c0-40 0-70 0-108z" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="54" cy="30" rx="13" ry="16" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="78" cy="22" rx="8" ry="10" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="94" cy="24" rx="7.5" ry="9.5" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="107" cy="30" rx="7" ry="9" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+      <ellipse cx="117" cy="40" rx="6" ry="8" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+     </g>
+     <g font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+      <circle cx="64" cy="26" r="11" fill="var(--acc)"/><text x="64" y="31">1</text>
+      <circle cx="104" cy="24" r="11" fill="var(--acc)"/><text x="104" y="29">2</text>
+      <circle cx="127" cy="40" r="11" fill="var(--acc)"/><text x="127" y="45">3</text>
+      <circle cx="266" cy="26" r="11" fill="var(--acc)"/><text x="266" y="31">4</text>
+      <circle cx="226" cy="24" r="11" fill="var(--acc)"/><text x="226" y="29">5</text>
+      <circle cx="203" cy="40" r="11" fill="var(--acc)"/><text x="203" y="45">6</text>
+     </g>
+     <g font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="13" fill="var(--soft)" text-anchor="middle"><text x="85" y="226">Pie derecho</text><text x="245" y="226">Pie izquierdo</text></g>
+   </svg>
+   <ol class="steps">
+    <li>Quita medias y zapatos. La persona se acuesta o se sienta cómoda y cierra los ojos.</li>
+    <li>Con la yema del dedo índice, toca suavemente durante 1 a 2 segundos la punta del dedo gordo, del tercer dedo y del dedo pequeño de cada pie.</li>
+    <li>No presiones, no golpees ni pinches: solo apoya el dedo.</li>
+    <li>La persona dice "sí" cada vez que siente el toque.</li>
+    <li>Marca abajo los puntos que no sintió.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>¿Qué puntos no sintió?</h3>
+   <div class="pts" id="pts"></div>
+   <p id="ptsr" class="ptsr" role="status"></p>
+   <p class="src" style="margin:8px 0 0">Esta prueba no reemplaza la revisión de los pies que te hacen en el control con un filamento especial (monofilamento). Sirve para estar atentos entre una cita y otra.</p>
+  </div>
+  <p class="src" style="margin-top:14px">Fuentes: Rayman y colaboradores, Diabetes Care 2011 y Diabetic Medicine 2014 (prueba del toque de Ipswich); IWGDF, guías prácticas 2023; Diabetes UK.</p>
+ </div></section>
+
  <section class="band topic" id="sellos" data-share="Cómo leer los sellos de advertencia de los alimentos"><div class="wrap">
   <h2>Cómo leer los sellos negros de los alimentos</h2>
   <p>En Colombia, los productos empacados que tienen demasiado de algo que hace daño llevan en la cara principal del empaque un octágono negro con letras blancas. Los define la Resolución 2492 de 2022 del Ministerio de Salud. Son cinco:</p>
@@ -510,9 +606,6 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    <div>
     <h1>Práctica clínica con fundamento, para el día a día</h1>
     <p>Herramientas que uso con pacientes crónicos en consulta ambulatoria, resumidas y con su fuente para que vayas al original. Pensado para enfermería, auxiliares y el resto del equipo.</p>
-    <div class="toc">
-     <a href="#calendario">Días mundiales de salud</a><a href="#tecnica">Toma estandarizada de PA</a><a href="#explica">Que el paciente te lo explique</a><a href="#seguridad">Seguridad del paciente</a><a href="#homologacion">Enfermeros extranjeros</a><a href="#fuentes">Fuentes</a>
-    </div>
    </div>
    <svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de una lista de chequeo clínica con línea de pulso">
     <ellipse cx="200" cy="276" rx="140" ry="13" fill="var(--line)"/>
@@ -527,6 +620,8 @@ footer a{color:#8fd3df}footer p{font-size:15px}
    </svg>
   </div>
  </div>
+
+ <div class="band" style="padding-bottom:8px"><div class="wrap hub" id="hubS"></div></div>
 
  <section class="band topic" id="calendario" data-share="Días mundiales de salud del mes"><div class="wrap">
   <h2>Días mundiales de salud</h2>
@@ -547,7 +642,7 @@ footer a{color:#8fd3df}footer p{font-size:15px}
     <li>Tomar una sola lectura y registrarla como definitiva.</li>
    </ul></div>
    <div class="card"><h3>Recomendaciones del protocolo</h3><ul>
-    <li>Preferir tensiómetros automáticos validados clínicamente.</li>
+    <li>Preferir tensiómetros digitales validados clínicamente.</li>
     <li>Hacer varias lecturas y registrar según el protocolo de la institución.</li>
     <li>Enseñar al paciente la técnica para el automonitoreo en casa.</li>
     <li>Revisar y calibrar los equipos de forma periódica.</li>
@@ -698,7 +793,7 @@ const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views={pacientes:$('#v-pacientes'),salud:$('#v-salud'),'sobre-mi':$('#v-sobre-mi')};
-const anchors={pacientes:['alarma','presion','registro','pie','sellos','vacunas','caidas','cita','cuidador','mitos'],salud:['calendario','tecnica','explica','seguridad','homologacion']};
+const anchors={pacientes:['alarma','presion','registro','pie','sensibilidad','sellos','vacunas','caidas','cita','cuidador','mitos'],salud:['calendario','tecnica','explica','seguridad','homologacion']};
 const SITE='https://kikeelenfermero.github.io/';
 const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title})}catch(e){}};
 
@@ -717,7 +812,7 @@ function show(p,scroll){
 function route(){
  const h=location.hash.slice(1);
  if(views[h]){show(h,true);return}
- for(const k in anchors)if(anchors[k].includes(h)){show(k,false);document.getElementById(h)?.scrollIntoView();return}
+ for(const k in anchors)if(anchors[k].includes(h)){show(k,false);openTopic(h);document.getElementById(h)?.scrollIntoView();return}
  show(store.get(KEY),false);
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
@@ -750,7 +845,7 @@ $('#cp').addEventListener('click',async()=>{
  const t='Mi registro de presión arterial\n'+rows.map(r=>`${fmt(r.d)} ${r.m}: ${r.s}/${r.di}${r.p?' pulso '+r.p:''}`).join('\n');
  try{await navigator.clipboard.writeText(t);$('#msg').textContent='Copiado. Pégalo en WhatsApp o en un correo.'}catch(e){$('#msg').textContent='Tu navegador no dejó copiar. Toma una captura de pantalla de la tabla.'}
 });
-$('#pr').addEventListener('click',()=>{try{window.print()}catch(e){$('#msg').textContent='Aquí no se puede imprimir. Usa la opción de imprimir de tu navegador.'}});
+$('#pr').addEventListener('click',()=>{openTopic('registro');try{window.print()}catch(e){$('#msg').textContent='Aquí no se puede imprimir. Usa la opción de imprimir de tu navegador.'}});
 /* compartir por WhatsApp en cada tema */
 const waIcon='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#1f9d55"/><path d="M12.2 10.2c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.7-.4-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.3.1-.5 0-.7l-1.8-3.6z" fill="#fff"/></svg>';
 document.querySelectorAll('section.topic').forEach(s=>{
@@ -764,12 +859,70 @@ document.querySelectorAll('section.topic').forEach(s=>{
  s.querySelector('.wrap').appendChild(a);
 });
 
-/* tamaño de letra */
-const sizes=['','z2','z3'],labels=['A+','A++','A'];
+/* ajustes de lectura: letra y modo */
+const sizes=['','z2','z3'];
 let zi=+(store.get('kike-letra')||0)%3;
-const applyZ=()=>{document.documentElement.classList.remove('z2','z3');if(sizes[zi])document.documentElement.classList.add(sizes[zi]);$('#aa').textContent=labels[zi];$('#aa').setAttribute('aria-label',zi===2?'Volver al tamaño normal de letra':'Agrandar la letra')};
-applyZ();
-$('#aa').addEventListener('click',()=>{zi=(zi+1)%3;store.set('kike-letra',zi);applyZ()});
+let th=store.get('kike-modo')||'';
+const applyPrefs=()=>{
+ const r=document.documentElement;r.classList.remove('z2','z3');if(sizes[zi])r.classList.add(sizes[zi]);
+ if(th)r.dataset.theme=th;else if(store.get('kike-modo')!==null)delete r.dataset.theme;
+ document.querySelectorAll('#optZ button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===zi));
+ document.querySelectorAll('#optT button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===th));
+};
+applyPrefs();
+const pa=$('#aa'),pp=$('#prefs');
+const closePrefs=()=>{pp.classList.add('hide');pa.setAttribute('aria-expanded','false')};
+pa.addEventListener('click',e=>{e.stopPropagation();const o=pp.classList.contains('hide');pp.classList.toggle('hide',!o);pa.setAttribute('aria-expanded',o)});
+pp.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.z!=null){zi=+b.dataset.z;store.set('kike-letra',zi)}
+ if(b.dataset.t!=null){th=b.dataset.t;store.set('kike-modo',th)}
+ applyPrefs()});
+document.addEventListener('click',()=>{if(!pp.classList.contains('hide'))closePrefs()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.classList.contains('hide')){closePrefs();pa.focus()}});
+
+/* temas agrupados en cuadros y plegables */
+const groups={
+ pacientes:[['Urgencias',['alarma']],['Presión arterial',['presion','registro']],['Diabetes',['pie','sensibilidad']],['Alimentación',['sellos']],['Prevención',['vacunas','caidas']],['Tu cita y tu familia',['cita','cuidador','mitos']]],
+ salud:[['Para planear',['calendario']],['Práctica clínica',['tecnica','explica','seguridad']],['Desarrollo profesional',['homologacion']]]
+};
+const subs={presion:'Los 10 pasos para que el número sea real, con dibujo de la postura.',registro:'Anota tus tomas y llévalas a la cita.',pie:'Revisión diaria, cuidados y uñas.',sensibilidad:'Una prueba de 2 minutos con ayuda de un familiar.',sellos:'Qué significan los octágonos negros.',vacunas:'Las que te corresponden después de los 60.',caidas:'Lista para revisar la casa.',cita:'Qué llevar y qué preguntar.',cuidador:'Señales de agotamiento y qué ayuda.',mitos:'Lo que escucho en consulta.',calendario:'Este mes y el siguiente.',tecnica:'El protocolo HEARTS de la OPS.',explica:'Cómo comprobar que el paciente entendió.',seguridad:'Prácticas de alto impacto y bajo costo.',homologacion:'Próximamente.'};
+const titleOf=id=>{const h=document.querySelector('#'+id+' h2');return h?h.textContent:(id==='alarma'?'Señales de alarma':id)};
+const chev='<span class="chev" aria-hidden="true">⌄</span>';
+for(const v in groups){
+ groups[v].forEach(([g,ids],gi)=>{
+  ids.forEach((id,i)=>{
+   const sec=document.getElementById(id);if(!sec)return;
+   if(i===0&&id!=='alarma'){const d=document.createElement('div');d.className='gl';d.innerHTML='<p>'+esc(g)+'</p>';sec.before(d)}
+   if(id==='alarma'||id==='homologacion')return;
+   const w=sec.querySelector('.wrap'),h=w.querySelector('h2');
+   const det=document.createElement('details');det.className='box';
+   const sum=document.createElement('summary');
+   sum.appendChild(h);
+   sum.insertAdjacentHTML('beforeend','<span class="sub">'+esc(subs[id]||'')+'</span>'+chev);
+   const inner=document.createElement('div');inner.className='inner';
+   while(w.firstChild)inner.appendChild(w.firstChild);
+   det.append(sum,inner);w.appendChild(det);
+   det.addEventListener('toggle',()=>{if(det.open)gc('/tema/'+id,titleOf(id))});
+  });
+ });
+}
+const chanP='<div class="grp chan"><h3>Canal de WhatsApp</h3><p><b>Pa\' que no te enfermes</b>: información de salud pública para ti y tu familia.</p><a class="btn" href="https://whatsapp.com/channel/0029VayytYJLNSaARFQeBd2L" target="_blank" rel="noopener">Unirme al canal</a></div>';
+const chanS='<div class="grp chan"><h3>Comunidad</h3><p><b>Entre turnos</b>: canal de WhatsApp para personal de salud.</p><a class="btn" href="https://whatsapp.com/channel/0029Va8mVXY8aKvGd7RebS1W" target="_blank" rel="noopener">Unirme al canal</a></div><div class="grp chan"><h3>¿Algo de enfermería que no te quede claro?</h3><p>Contáctame y te lo explico.</p><a class="btn ghost" href="https://wa.me/message/YL7SBQMBXCRLA1" target="_blank" rel="noopener">Escribirme por WhatsApp</a></div>';
+const hubHTML=v=>groups[v].map(([g,ids])=>'<div class="grp"><h3>'+esc(g)+'</h3><ul>'+ids.map(id=>'<li><a href="#'+id+'">'+esc(titleOf(id))+'</a></li>').join('')+'</ul></div>').join('');
+$('#hubP').innerHTML=hubHTML('pacientes')+chanP;
+$('#hubS').innerHTML=hubHTML('salud')+chanS;
+document.querySelectorAll('.hub .chan a').forEach(a=>a.addEventListener('click',()=>gc('/canal/'+(a.href.includes('wa.me')?'contacto':a.href.slice(-6)),a.textContent)));
+const openTopic=id=>{const d=document.querySelector('#'+id+' details.box');if(d)d.open=true};
+document.querySelectorAll('.hub a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(location.hash==='#'+id){e.preventDefault();openTopic(id);document.getElementById(id).scrollIntoView()}}));
+
+/* prueba de sensibilidad */
+const ptsN=['Dedo gordo','Tercer dedo','Dedo pequeño'];
+$('#pts').innerHTML=[['derecho',0],['derecho',1],['derecho',2],['izquierdo',0],['izquierdo',1],['izquierdo',2]].map(([f,i],k)=>`<button type="button" aria-pressed="false" data-k="${k}">${k+1}. ${ptsN[i]}<small>Pie ${f}</small></button>`).join('');
+const ptsUpd=()=>{const n=document.querySelectorAll('#pts button[aria-pressed=true]').length;
+ $('#ptsr').textContent=n===0?'Si sintió los 6 puntos, la sensibilidad se ve conservada. Repite la prueba cada cierto tiempo.':n===1?'No sintió 1 punto. Repite la prueba otro día con calma y coméntalo en tu próximo control.':`No sintió ${n} de los 6 puntos. Puede haber pérdida de sensibilidad en los pies: pide una cita de control y cuéntale al equipo de salud. Desde ya, revisa los pies todos los días con más cuidado.`;
+ $('#ptsr').style.color=n>=2?'var(--acc)':'var(--scrub)'};
+$('#pts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');ptsUpd()});
+ptsUpd();
 
 /* sellos de advertencia */
 const seals=[['EXCESO EN','SODIO','Sube la presión arterial.'],['EXCESO EN','AZÚCARES','Relacionado con diabetes, obesidad y caries.'],['EXCESO EN','GRASAS SATURADAS','Aumentan el riesgo de enfermedad del corazón.'],['EXCESO EN','GRASAS TRANS','Aumentan el riesgo de enfermedad del corazón.'],['CONTIENE','EDULCORANTE','Sustancias que endulzan y no son azúcar.']];
@@ -782,7 +935,7 @@ $('#oct').innerHTML=seals.map(([a,b,c])=>{
 }).join('');
 
 /* lista de caídas */
-const items=['Pisos despejados: sin tapetes sueltos, cables ni objetos en el camino.','Buena luz en pasillos y escaleras, y una lucecita de noche camino al baño.','Escaleras con pasamanos firme, ojalá a ambos lados.','Barras de apoyo en la ducha y junto al sanitario.','Tapete antideslizante dentro y fuera de la ducha.','Lo de uso diario a la altura de la mano, sin tener que subirse a sillas.','Zapatos cerrados, que ajusten bien y con suela antideslizante. Nada de chanclas sueltas.','Levantarse despacio: sentarse primero en la cama un momento antes de ponerse de pie.','Revisión de la vista al menos una vez al año.','Revisar con el equipo de salud si algún medicamento da mareo o sueño.','Hacer ejercicio de fuerza y equilibrio, según lo que le indiquen.','Tener a mano un teléfono o una forma de pedir ayuda si se cae.'];
+const items=['Pisos despejados: sin tapetes sueltos, cables ni objetos en el camino.','Buena luz en pasillos y escaleras, y una lucecita de noche camino al baño.','Escaleras con pasamanos firme, ojalá a ambos lados.','Barras de apoyo en la ducha y junto al sanitario.','Tapete antideslizante dentro y fuera de la ducha.','Los elementos de uso diario a la altura de la mano, sin tener que subirse a sillas.','Zapatos cerrados, que ajusten bien y con suela antideslizante. Nada de chanclas sueltas.','Levantarse despacio: sentarse primero en la cama un momento antes de ponerse de pie.','Revisión de la vista al menos una vez al año.','Revisar con el equipo de salud si algún medicamento da mareo o sueño.','Hacer ejercicio de fuerza y equilibrio, según lo que le indiquen.','Tener a mano un teléfono o una forma de pedir ayuda si se cae.'];
 let ck={};try{ck=JSON.parse(store.get('kike-caidas')||'{}')}catch(e){ck={}}
 $('#chk').innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
 const upd=()=>{const n=items.filter((_,i)=>ck[i]).length;$('#cm').style.width=(n/items.length*100)+'%';$('#cmt').textContent=n===items.length?'Todo revisado. Repite la revisión cada cierto tiempo.':`${n} de ${items.length} resueltos`};
